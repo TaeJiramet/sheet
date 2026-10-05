@@ -154,9 +154,9 @@
     </p>
 
     <div class="meta">
-        <div>ชื่อ-นามสกุล: </div>
-        <div>รหัสนักศึกษา: </div>
-        <div>ชั้นปี/ห้อง: </div>
+        <div>ชื่อ-นามสกุล: นายจิรเมธ วงษ์กัณหา</div>
+        <div>รหัสนักศึกษา: 674259004</div>
+        <div>ชั้นปี/ห้อง: 67/50</div>
         <div>คะแนน: /50</div>
     </div>
 
@@ -178,9 +178,9 @@
         </p>
     </div>
     <div class="q"><p>1) คุณรู้สึกอย่างไรกับเรื่องนี้ และเห็นใจใครมากที่สุด เพราะเหตุใด</p>
-        <div class="line"></div></div>
+        <div class="line">รู้สึกเสียใจ สงสาร และเห็นใจเจ้าของร้านเพราะผิดพลาดที่ระบบแต่เจ้าของร้านต้องจ่ายส่วนต่างเอง</div></div>
     <div class="q"><p>2) ความผิดพลาดนี้ควรถูกป้องกันที่ “ความระวังของคนเขียนโค้ด” หรือที่ “การออกแบบระบบ” มากกว่ากัน เพราะเหตุใด</p>
-        <div class="line"></div></div>
+        <div class="line">ควรป้องกันที่ การออกแบบระบบ เพราะ ระบบควรป้องกันการเกิดข้อผิดพลาด เช่น การแสดงerrorเมื่อเงินไม่พอ</div></div>
 
     <!-- Mentor: Storytelling + Decoding Success -->
     <h2> เรื่องเล่าจากพี่เลี้ยง: “วันที่ระบบยอมให้ถอนเกินยอด”</h2>
@@ -222,11 +222,11 @@ print(a.balance)
     </div>
 
     <div class="q"><p>1) ผลลัพธ์สุดท้ายคืออะไร และช่องโหว่ใดบ้างที่คุณพบในโค้ดชุดนี้</p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">ผลลัพธ์คือ -10499.0 ช่องโหว่ ตัวแปร balance ไม่ได้ถูกซ่อนไว้ทำให้ถูกสั่งเปลี่ยนค่าจากภายนอกได้ตรงๆ (a.balance = -9999) และฟังก์ชัน withdraw() ไม่ได้เช็กก่อนถอนว่าเงินพอไหม</div><div class="line"></div></div>
     <div class="q"><p>2) หากต้องออกแบบใหม่ให้ “ถอนเกินยอดเป็นไปไม่ได้” คุณจะวางกฎไว้ที่ใดของระบบ เพราะเหตุใด</p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">วางไว้ในคลาส BankAccount (ตรงฟังก์ชันถอนเงิน) เพราะอยากให้คลาสคอยตรวจเช็กความถูกต้องด้วยตัวเอง ไม่ว่าส่วนไหนของระบบจะเรียกใช้ เงินก็จะไม่ติดลบแน่นอน</div><div class="line"></div></div>
     <div class="q"><p>3) ลองให้ AI เสนอวิธีป้องกันยอดติดลบมา 3 วิธี แล้วถกกับเพื่อน: วิธีใดน่าเชื่อถือที่สุด และคำตอบของ AI เชื่อถือได้มากน้อยเพียงใด (ก่อนถก อย่าลืมฟังเพื่อนให้จบก่อนนะ)</p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">1.ซ่อนตัวแปร _balance แล้วเช็กเงินใน withdraw() ถ้าไม่พอให้แจ้ง Error (วิธีที่น่าเชื่อถือที่สุด)</div><div class="line">2.สร้าง Custom Error เอง เช่น InsufficientBalanceError ให้เข้าใจง่าย </div><div class="line">3.ตั้งค่าที่ Database ไม่ให้ยินยอมให้ยอดเงินติดลบ</div></div>
 
     <!-- Teacher: Knowledge Box (5%) -->
     <div class="knowledge">
@@ -284,17 +284,17 @@ classDiagram
 
     <h2>ส่วนที่ 1: อ่านแผนภาพแล้วตอบคำถาม (10 คะแนน)</h2>
     <div class="q"><p>1) สัญลักษณ์ <code>(property)</code> กำกับหลัง account_number และ balance หมายความว่าอย่างไร และเหตุใด balance จึงไม่มี setter <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">คือ Read-only property ที่เปิดให้อ่านค่าได้จากภายนอกได้อย่างเดียว เหตุผลที่ไม่มี setter เพื่อป้องกันไม่ให้ภายนอกแอบเปลี่ยนยอดเงินคงเหลือโดยตรง โดย balance ต้องถูกเปลี่ยนแปลงผ่านธุรกรรม deposit() หรือ withdraw() เท่านั้น</div><div class="line"></div></div>
     <div class="q"><p>2) สัญลักษณ์ + และ - หน้าสมาชิกหมายถึงอะไร และการตั้งชื่อ <code>_assert_positive</code> ด้วย underscore เดี่ยวสื่อความหมายว่าอย่างไร <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">+ คือ Public - คือ Private</div><div class="line">_ หมายถึง Internal Helper Method ที่ใช้ตรวจสอบข้อมูลภายในคลาสเท่านั้น ไม่ควรเรียกใช้จากภายนอก</div></div>
     <div class="q"><p>3) “Domain Exception” คืออะไร ในแผนภาพคือคลาสใด และแตกต่างจากการใช้ ValueError อย่างไร <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">Domain Exception คือ ข้อผิดพลาดที่สื่อถึงเงื่อนไขผิดปกติทางธุรกิจโดยเฉพาะ ในแผนภาพคือ คลาส InsufficientFundsError</div><div class="line">ความแตกต่าง InsufficientFundsError สื่อถึงข้อผิดพลาดเชิงธุรกิจ (เงินไม่พอ) ชัดเจนและจัดการแยกได้เฉพาะเจาะจง</div><div class="line">ValueError เป็น Exception ทั่วไปที่ใช้กับข้อมูลผิดรูปแบบเชิงเทคนิค</div></div>
     <div class="q"><p>4) ลูกศร “inherits” จาก InsufficientFundsError ชี้ไปยัง Exception หมายถึงอะไร และการสร้างคลาส Exception ของตัวเองมีประโยชน์อย่างไร <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">หมายถึงการสืบทอดคุณสมบัติโดย InsufficientFundsError เป็น Subclass ของ Exception ประโยชน์ช่วยให้แยกแยะและดักจับ ข้อผิดพลาดทางธุรกิจได้เฉพาะเจาะจง ไม่ไปปะปนกับ System Error อื่นๆ</div><div class="line"></div></div>
     <div class="q"><p>5) ลูกศร “target” ที่วนกลับไปยัง BankAccount เองหมายความว่าอย่างไร และเกี่ยวข้องกับเมธอดใด <span class="pts">1 คะแนน</span></p>
-        <div class="line"></div></div>
+        <div class="line">หมายถึงการรับวัตถุชนิดเดียวกันเข้ามาทำงาน เกี่ยวข้องกับเมธอด transfer_to(target, amount)</div><div class="line">ประโยชน์คือช่วยให้ส่งโอนเงินไปยังบัญชีปลายทาง (target) ที่เป็นคลาส BankAccount เช่นเดียวกันได้โดยตรง</div></div>
     <div class="q"><p>6) จงระบุ Invariant ของคลาส BankAccount มา 2 ข้อ <span class="pts">1 คะแนน</span></p>
-        <div class="line"></div></div>
+        <div class="line">1. ยอดเงินคงเหลือต้องไม่ติดลบ (balance >= 0)</div><div class="line">2. จำนวนเงินในการฝาก ถอน หรือโอน ต้องเป็นค่ามากกว่าศูนย์เสมอ</div></div>
 
     <h2>ส่วนที่ 2: วิเคราะห์โค้ด (10 คะแนน)</h2>
 <pre class="code">
@@ -334,13 +334,13 @@ class BankAccount:
             raise ValueError("Amount must be positive.")
 </pre>
     <div class="q"><p>1) โค้ดส่วนใดป้องกันการฝากหรือถอนจำนวนติดลบและศูนย์ <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div></div>
+        <div class="line">เมธอด _assert_positive(amount) ตรงเงื่อนไข if amount <= 0:</div></div>
     <div class="q"><p>2) เมื่อเรียก <code>deposit(300)</code> แล้วเรียก <code>withdraw(120)</code> ค่า balance จะเป็นเท่าใด จงแสดงวิธีทำ <span class="pts">3 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">เริ่ม _balance = 0.0  ฝากเงิน deposit(300) = 0.0 + 300 = 300.0</div><div class="line">ถอนเงิน withdraw(120) = 300.0 - 120 = 180.0</div></div>
     <div class="q"><p>3) หากยอดคงเหลือ 180 แล้วเรียก <code>withdraw(500)</code> จะเกิดอะไรขึ้น เพราะโค้ดบรรทัดใด <span class="pts">3 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">เกิดerror เพราะโค้ดบรรทัด if amount > self._balance: raise InsufficientFundsError(...)</div><div class="line"></div></div>
     <div class="q"><p>4) หากภายนอกคลาสเขียนว่า <code>account.balance = 9999</code> จะเกิดผลใด เพราะเหตุใด <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">เกิด AttributeError: can't set attribute เพราะ balance เป็น Read-only property (ใช้ @property โดยไม่มี setter)</div><div class="line"></div></div>
 
     <h2>ส่วนที่ 3: เติมโค้ดในช่องว่าง (12 คะแนน)</h2>
 <pre class="code">
@@ -370,9 +370,9 @@ class BankAccount:
     <table>
         <thead><tr><th>ช่องที่</th><th>คำตอบ</th><th>ช่องที่</th><th>คำตอบ</th></tr></thead>
         <tbody>
-            <tr><td>(1)</td><td class="fill"></td><td>(4)</td><td class="fill"></td></tr>
-            <tr><td>(2)</td><td class="fill"></td><td>(5)</td><td class="fill"></td></tr>
-            <tr><td>(3)</td><td class="fill"></td><td>(6)</td><td class="fill"></td></tr>
+            <tr><td>(1)</td><td class="fill">InsufficientFundsError</td><td>(4)</td><td class="fill">-=</td></tr>
+            <tr><td>(2)</td><td class="fill">property</td><td>(5)</td><td class="fill">withdraw</td></tr>
+            <tr><td>(3)</td><td class="fill">self._balance</td><td>(6)</td><td class="fill">deposit</td></tr>
         </tbody>
     </table>
 
@@ -380,29 +380,29 @@ class BankAccount:
     <table>
         <thead><tr><th style="width:40%;">Test Case</th><th>ผลลัพธ์ที่คาดหวัง</th><th>ผลลัพธ์จริง</th><th style="width:10%;">ผ่าน?</th></tr></thead>
         <tbody>
-            <tr><td>a = BankAccount("STU-680001"); a.deposit(300)</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-            <tr><td>a.withdraw(120)</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-            <tr><td>a.withdraw(500)</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-            <tr><td>a.deposit(-50)</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-            <tr><td>b = BankAccount("STU-680002"); a.transfer_to(b, 100)</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-            <tr><td>a.balance = 9999 (ภายนอกคลาส)</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+            <tr><td>a = BankAccount("STU-680001"); a.deposit(300)</td><td class="fill">a.balance เท่ากับ 300.0</td><td class="fill">300.0</td><td class="fill">ผ่าน</td></tr>
+            <tr><td>a.withdraw(120)</td><td class="fill">a.balance เท่ากับ 180.0</td><td class="fill">180.0</td><td class="fill">ผ่าน</td></tr>
+            <tr><td>a.withdraw(500)</td><td class="fill">เกิด InsufficientFundsError</td><td class="fill">InsufficientFundsError</td><td class="fill">ผ่าน</td></tr>
+            <tr><td>a.deposit(-50)</td><td class="fill">เกิด ValueError</td><td class="fill">ValueError</td><td class="fill">ผ่าน</td></tr>
+            <tr><td>b = BankAccount("STU-680002"); a.transfer_to(b, 100)</td><td class="fill">a.balance เท่ากับ 80.0, b.balance เท่ากับ 100.0</td><td class="fill">a.balance = 80.0, b.balance = 100.0</td><td class="fill">ผ่าน</td></tr>
+            <tr><td>a.balance = 9999 (ภายนอกคลาส)</td><td class="fill">เกิด AttributeError</td><td class="fill"> AttributeError</td><td class="fill">ผ่าน</td></tr>
         </tbody>
     </table>
 
     <h2>ส่วนที่ 5: สะท้อนคิดเชิงออกแบบ OOAD (6 คะแนน)</h2>
     <div class="q"><p>1) คลาส BankAccount แสดงถึง Single Responsibility Principle อย่างไร <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">คลาสนี้ดูแลเฉพาะเรื่องบัญชีและธุรกรรมเงินเท่านั้น ไม่ไปยุ่งกับการแสดงผลหน้าจอหรือฐานข้อมูล</div><div class="line"></div></div>
     <div class="q"><p>2) หลัก “Tell Don't Ask” หมายความว่าอย่างไร และเมธอด transfer_to สะท้อนหลักการนี้อย่างไร <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">คือการสั่งให้วัตถุทำงานเลยโดยไม่ต้องดึงค่ามาเช็กเอง ซึ่ง transfer_to สะท้อนโดยการสั่ง self.withdraw() แล้ว target.deposit() เพื่อโอนเงินได้ทันที</div><div class="line"></div></div>
     <div class="q"><p>3) เหตุใดจึงควรสร้าง Domain Exception อย่าง InsufficientFundsError แทนการใช้ ValueError ทุกกรณี <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">เพื่อระบุปัญหากรณีเงินไม่พอได้ชัดเจน และช่วยให้ดักจับ (Catch) Error ทางธุรกิจแยกจาก Error เชิงเทคนิคได้ง่ายขึ้น</div><div class="line"></div></div>
 
     <!-- Facilitator: Future -->
     <h2><span class="tag3f">Future</span> นำสิ่งค้นพบไปสู่อนาคต</h2>
     <div class="q"><p>1) ในโปรเจกต์ Python ถัดไปของคุณ ข้อมูลใดคือ “balance คนใหม่” (ห้ามพังเด็ดขาด) และคุณจะเขียน invariant ของมันว่าอย่างไร</p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">ข้อมูลคือ stock_quantity (จำนวนสินค้าในคลัง) มี Invariant คือ stock_quantity >= 0 (สินค้าห้ามติดลบ)</div><div class="line"></div></div>
     <div class="q"><p>2) เขียน commitments สั้น ๆ 2 ข้อ เกี่ยวกับวิธีจัดการ “ความผิดพลาดทางธุรกิจ” ในโค้ดของคุณนับจากนี้</p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">สร้าง Custom Exception แยกตามเงื่อนไขธุรกิจเสมอ</div><div class="line">จะใส่ Validation เช็กเงื่อนไขไว้ในคลาสเสมอ ไม่ปล่อยให้ภายนอกคลาสทำเอง</div></div>
 
     <!-- Coach: Reflect -->
     <div class="coach">

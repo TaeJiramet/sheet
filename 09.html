@@ -154,9 +154,9 @@
     </p>
 
     <div class="meta">
-        <div>ชื่อ-นามสกุล: </div>
-        <div>รหัสนักศึกษา: </div>
-        <div>ชั้นปี/ห้อง: </div>
+        <div>ชื่อ-นามสกุล: จิรเมธ วงษ์กัณหา </div>
+        <div>รหัสนักศึกษา: 674259004</div>
+        <div>ชั้นปี/ห้อง: 67/50</div>
         <div>คะแนน: /50</div>
     </div>
 
@@ -180,9 +180,9 @@
         </p>
     </div>
     <div class="q"><p>1) คุณรู้สึกอย่างไรกับเหตุการณ์นี้ และความผิดพลาดนี้เป็นของ “คนตั้งชื่อ” หรือของ “การออกแบบที่ไม่มีกติกาประกาศความกำกวม” มากกว่ากัน</p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">รู้สึกกังวลเพราะบั๊กซ่อนแอบตรวจหายาก / เป็นของ “การออกแบบที่ไม่กติกาประกาศความกำกวม” มากกว่า เพราะปล่อยให้ชื่อซ้ำกันโดยไม่เตือนหรือป้องกันเรื่อง MRO conflict ตั้งแต่แรก</div><div class="line"></div></div>
     <div class="q"><p>2) ทำไม Python จึงไม่ “เดา” หรือพังเสียงดังแบบ PHP (Fatal Error) แต่เลือกเงียบ ๆ ตาม MRO — คุณว่าแบบนี้ดีหรืออันตรายกว่ากัน เพราะเหตุใด</p>
-        <div class="line"></div></div>
+        <div class="line">อันตรายกว่า เพราะการที่ Python ทำงานต่อไปเงียบๆ ตาม MRO ทำให้เกิด Silent Bug ที่ระบบไม่แจ้งเตือน Error แต่คืนข้อมูลผิดความหมาย ออกรายงานผิดจนเสียหายโดยไม่รู้ตัว</div><div class="line"></div></div>
 
     <!-- Mentor: Storytelling + Decoding Success -->
     <h2> เรื่องเล่าจากพี่เลี้ยง: “30 คลาสที่คัดลอกพฤติกรรมเดียวกัน”</h2>
@@ -232,11 +232,11 @@ print(doc.timestamp())   # "Created: ..." — แต่รายงาน audit 
     </div>
 
     <div class="q"><p>1) เหตุใด Python จึงพิมพ์ “Created:” ทั้งที่รายงาน audit ต้องการ “Audited:” และไม่พ่น error เหมือน PHP — การ “เลือกให้เงียบ ๆ” อันตรายอย่างไรในระบบทะเบียนหรือการเงิน</p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">Python เรียกตาม MRO ซึ่งเจอ Timestampable ก่อน / อันตราย: เกิด Silent Bug นำเวลาสร้างไปแสดงเป็นเวลาตรวจสอบ ทำให้รายงานการเงิน/ทะเบียนผิดพลาดโดยไม่เตือน Error</div><div class="line"></div></div>
     <div class="q"><p>2) หากคุณเป็นคนออกแบบกติกา คุณจะประกาศอย่างไรให้ (ก) มี timestamp หลักเพียงหนึ่งความหมาย และ (ข) ยังเข้าถึง implementation ของอีก mixin ได้เมื่อต้องการ</p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">(ก) Timestamp หลัก: Override timestamp() ใน Document / (ข) เข้าถึงอีก mixin: เปลี่ยนชื่อเมธอดให้เจาะจง หรือเรียกผ่าน Auditable.timestamp(self)</div><div class="line"></div></div>
     <div class="q"><p>3) ลองให้ AI เสนอวิธีแก้ mixin method collision มา 3 วิธี แล้วถกกับเพื่อน: วิธีใดน่าเชื่อถือที่สุด และคำตอบของ AI เชื่อถือได้มากน้อยเพียงใด (ฟังเพื่อนให้จบก่อนสรุปนะ)</p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">3 วิธี: 1. แยกชื่อเมธอดให้ชัดเจน 2. Override เมธอดในคลาสหลัก 3. ใช้ Composition แทน / น่าเชื่อถือสุด: แยกชื่อเมธอดให้ชัดเจน (ตรงตามหลัก Explicit is better than implicit)   </div><div class="line"></div></div>
 
     <!-- Teacher: Knowledge Box (5%) -->
     <div class="knowledge">
@@ -291,17 +291,17 @@ classDiagram
 
     <h2>ส่วนที่ 1: อ่านแผนภาพแล้วตอบคำถาม (10 คะแนน)</h2>
     <div class="q"><p>1) “Mixin” ใน Python คืออะไร และแตกต่างจากการสืบทอดแบบปกติอย่างไร <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">คลาสเสริมความสามารถย่อยเพื่อนำมาประกอบใช้ร่วมกัน ต่างจากการสืบทอดปกติคือ ไม่ได้เน้นความสัมพันธ์แบบ "is-a" แต่เน้นการเพิ่มฟังก์ชันเฉพาะทาง</div><div class="line"></div></div>
     <div class="q"><p>2) เมื่อ Document สืบทอดทั้ง Timestampable และ Auditable ซึ่งมี <code>timestamp()</code> ชนกัน Python ตัดสินใจอย่างไรว่าเมธอดของคลาสใดถูกใช้ (MRO คืออะไร) <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">เลือกใช้ของคลาสที่อยู่ซ้ายสุดก่อนตามลำดับ MRO (Method Resolution Order) ซึ่งค้นจากซ้ายไปขวา</div><div class="line"></div></div>
     <div class="q"><p>3) ป้าย “MRO wins (insteadof)” บนลูกศรไปยัง Timestampable หมายถึงอะไร และเทียบได้กับคำสั่งใดของ PHP <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">หมายถึง MRO จะเลือกใช้เมธอดของ Timestampable อัตโนมัติ เทียบได้กับคำสั่ง insteadof ใน Trait ของ PHP</div><div class="line"></div></div>
     <div class="q"><p>4) ลูกศรประ “audit_timestamp alias” หมายถึงอะไร และเทียบได้กับ keyword ใดของ PHP <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">หมายถึงการสร้างเมธอดใหม่เพื่อเป็นชื่อแฝง (Alias) ให้เรียกใช้เมธอดเดิมได้ เทียบได้กับ keyword as ใน Trait ของ PHP</div><div class="line"></div></div>
     <div class="q"><p>5) หลังแก้ conflict แล้ว Document มีเมธอดใดให้ใช้งานบ้าง จง liệt kê ตามแผนภาพ <span class="pts">1 คะแนน</span></p>
-        <div class="line"></div></div>
+        <div class="line">created_at(), timestamp(), audit_message(), audit_timestamp(), audit_log()</div></div>
     <div class="q"><p>6) การใช้ Mixin ในข้อนี้สอดคล้องกับหลัก DRY และ Separation of Concerns อย่างไร <span class="pts">1 คะแนน</span></p>
-        <div class="line"></div></div>
+        <div class="line">DRY: ไม่ต้องเขียนโค้ดบันทึกเวลา/ตรวจสอบซ้ำ / Separation of Concerns: แยกหน้าที่แต่ละอย่างออกจากคลาสหลักชัดเจน</div></div>
 
     <h2>ส่วนที่ 2: วิเคราะห์โค้ด (10 คะแนน)</h2>
 <pre class="code">
@@ -343,13 +343,13 @@ print(doc.audit_log())
 print(Document.__mro__)
 </pre>
     <div class="q"><p>1) การเรียก <code>doc.created_at()</code> ให้ผลลัพธ์ขึ้นต้นด้วยคำว่าอะไร เพราะใช้ <code>timestamp()</code> ของ mixin ใด และเพราะเหตุใด <span class="pts">3 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">ขึ้นต้นด้วย: Created: / ใช้ Mixin: Timestampable / เพราะ: คลาส Document</div><div class="line">สืบทอด Timestampable ไว้ทางซ้ายสุด MRO จึงเลือกใช้ timestamp() ของ Timestampable ก่อน</div></div>
     <div class="q"><p>2) การเรียก <code>doc.audit_timestamp()</code> ให้ผลลัพธ์ขึ้นต้นด้วยคำว่าอะไร ทั้งที่เมธอดนี้ไม่มีอยู่ใน mixin ใดเลย <span class="pts">3 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">ขึ้นต้นด้วย: Audited: / เพราะ: แม้ไม่มีใน Mixin แต่ถูกสร้างขึ้นในคลาส Document เอง ซึ่งระบุเรียก Auditable.timestamp(self) โดยตรงเพื่อทำหน้าที่เป็น Alias</div><div class="line"></div></div>
     <div class="q"><p>3) หากสลับลำดับเป็น <code>class Document(Auditable, Timestampable)</code> ผลลัพธ์ของ <code>timestamp()</code> จะเปลี่ยนไปอย่างไร เพราะเหตุใด <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">ผลลัพธ์: เปลี่ยนเป็นขึ้นต้นด้วย Audited: / เพราะ: MRO จะค้นหาคลาสจากซ้ายไปขวา เมื่อสลับเอา Auditable มาไว้ซ้ายสุด ทำให้ Auditable.timestamp() ชนะทันที</div><div class="line"></div></div>
     <div class="q"><p>4) เหตุใดจึงไม่ควรใช้ Mixin พร่ำเพรื่อจนพฤติกรรมของคลาสกระจัดกระจาย จงอธิบายด้วยหลัก Separation of Concerns <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">เพราะการมี Mixin มากเกินไปจะทำให้โค้ดสับสน หาต้นทางของพฤติกรรมยาก ผิดหลัก Separation of Concerns ที่เน้นแบ่งความรับผิดชอบให้ชัดเจนและซ่อนรายละเอียดที่เกินจำเป็นไว้</div><div class="line"></div></div>
 
     <h2>ส่วนที่ 3: เติมโค้ดในช่องว่าง (12 คะแนน)</h2>
 <pre class="code">
@@ -374,9 +374,9 @@ class Document((1)________________, Auditable):
     <table>
         <thead><tr><th>ช่องที่</th><th>คำตอบ</th><th>ช่องที่</th><th>คำตอบ</th></tr></thead>
         <tbody>
-            <tr><td>(1)</td><td class="fill"></td><td>(4)</td><td class="fill"></td></tr>
-            <tr><td>(2)</td><td class="fill"></td><td>(5)</td><td class="fill"></td></tr>
-            <tr><td>(3)</td><td class="fill"></td><td>(6)</td><td class="fill"></td></tr>
+            <tr><td>(1)</td><td class="fill">Timestampable</td><td>(4)</td><td class="fill">audit_message</td></tr>
+            <tr><td>(2)</td><td class="fill">audit_timestamp</td><td>(5)</td><td class="fill">str</td></tr>
+            <tr><td>(3)</td><td class="fill">timestamp</td><td>(6)</td><td class="fill">isoformat</td></tr>
         </tbody>
     </table>
 
@@ -384,35 +384,35 @@ class Document((1)________________, Auditable):
     <table>
         <thead><tr><th style="width:42%;">Test Case</th><th>ผลลัพธ์ที่คาดหวัง</th><th>ผลลัพธ์จริง</th><th style="width:10%;">ผ่าน?</th></tr></thead>
         <tbody>
-            <tr><td>doc.created_at()</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-            <tr><td>doc.timestamp()</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-            <tr><td>doc.audit_timestamp()</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-            <tr><td>doc.audit_message()</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-            <tr><td>doc.audit_log()</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-            <tr><td>print(Document.__mro__)</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+            <tr><td>doc.created_at()</td><td class="fill">Created: &lt;ISO Timestamp&gt;</td><td class="fill">Created: &lt;ISO Timestamp&gt;</td><td class="fill">ผ่าน</td></tr>
+            <tr><td>doc.timestamp()</td><td class="fill">Created: &lt;ISO Timestamp&gt;</td><td class="fill">Created: &lt;ISO Timestamp&gt;</td><td class="fill">ผ่าน</td></tr>
+            <tr><td>doc.audit_timestamp()</td><td class="fill">Audited: &lt;ISO Timestamp&gt;</td><td class="fill">Audited: &lt;ISO Timestamp&gt;</td><td class="fill">ผ่าน</td></tr>
+            <tr><td>doc.audit_message()</td><td class="fill">Student document was audited.</td><td class="fill">Student document was audited.</td><td class="fill">ผ่าน</td></tr>
+            <tr><td>doc.audit_log()</td><td class="fill">Audited: ... | Student document was audited.</td><td class="fill">Audited: ... | Student document was audited.</td><td class="fill">ผ่าน</td></tr>
+            <tr><td>print(Document.__mro__)</td><td class="fill">(&lt;class 'Document'&gt;, &lt;class 'Timestampable'&gt;, &lt;class 'Auditable'&gt;, &lt;class 'object'&gt;)</td><td class="fill">(&lt;class 'Document'&gt;, &lt;class 'Timestampable'&gt;, &lt;class 'Auditable'&gt;, &lt;class 'object'&gt;)</td><td class="fill">ผ่าน</td></tr>
         </tbody>
     </table>
 
     <h2>ส่วนที่ 5: สะท้อนคิดเชิงออกแบบ OOAD (6 คะแนน)</h2>
     <div class="q"><p>1) Mixin Composition แตกต่างจาก Inheritance อย่างไร และควรเลือกใช้ Mixin เมื่อใด <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">Mixin เน้นประกอบพฤติกรรมย่อยแบบ "has-a/can-do" ไม่เน้นความสัมพันธ์ลำดับชั้นแบบ "is-a" ของ Inheritance / ควรเลือกใช้เมื่อต้องการแชร์พฤติกรรมย่อยข้ามคลาสที่ไม่มีความเกี่ยวข้องกัน</div><div class="line"></div></div>
     <div class="q"><p>2) ตัวอย่างนี้แสดงหลัก DRY อย่างไร จงอธิบาย <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">ช่วยให้เขียนโค้ดบันทึกเวลาและ Audit ไว้ที่ Mixin เพียงที่เดียว แล้วนำไป reusable ใช้ซ้ำได้หลายคลาส โดยไม่ต้องเขียนโค้ดเดิมซ้ำซ้อน (Don't Repeat Yourself)</div><div class="line"></div></div>
     <div class="q"><p>3) หากในอนาคตเพิ่ม Mixin SoftDeletable เข้ามาอีก นักศึกษาต้องระวังเรื่องใดเพื่อไม่ให้เกิด conflict ใหม่ <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">ต้องระวังการตั้งชื่อเมธอดซ้ำ (Method Collision) กับ Mixin เดิม เช่น delete() หรือ timestamp() โดยควรตั้งชื่อให้เจาะจงเฉพาะทาง เช่น soft_delete() หรือ deleted_at()</div><div class="line"></div></div>
 
     <!-- Facilitator: Future -->
     <h2><span class="tag3f">Future</span> นำสิ่งค้นพบไปสู่อนาคต</h2>
     <div class="q"><p>1) ในโปรเจกต์ Python ถัดไปของคุณ พฤติกรรมใดคือ “ของร่วมข้ามคลาส” (timestamp / audit / soft delete) และคุณจะจัดกลุ่มเป็น mixin พร้อมกติกาการตั้งชื่อเพื่อป้องกัน collision อย่างไร</p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">การบันทึกเวลาสร้าง, การทำประวัติ Audit และการทำ Soft Delete / กติกาตั้งชื่อ: ตั้ง Prefix นำหน้าเมธอดตามชื่อ Mixin เสมอ เช่น timestamp_create(), audit_log(), soft_delete() เพื่อป้องกันชื่อชนกัน</div><div class="line"></div></div>
     <div class="q"><p>2) เขียน commitments สั้น ๆ 2 ข้อ เกี่ยวกับนิสัย “ไม่ปล่อยความกำกวมไว้ในโค้ด — ประกาศกติกาให้ชัดเสมอ” ที่คุณจะนำไปใช้จริง</p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">1. จะตั้งชื่อเมธอดใน Mixin ให้เจาะจงชัดเจนเสมอ ไม่ใช้ชื่อทั่วไปที่เสี่ยงต่อการชนกัน</div><div class="line">2. หากเกิดชื่อซ้ำ จะทำการ Override และระบุการเรียกคลาสให้ชัดเจนทันที ไม่ปล่อยให้ MRO สุ่มเลือกเงียบๆ</div></div>
 
     <!-- Coach: Reflect -->
     <div class="coach">
         <strong>🪞 มุมสะท้อนคิดของโค้ช:</strong>
         <div class="q"><p>ชมความพยายามของตัวเอง 1 เรื่อง แล้วบันทึก “คำถามที่ยังค้างอยู่ในหัวคุณ” เกี่ยวกับ mixin, MRO หรือการ reuse พฤติกรรม</p>
-            <div class="line"></div><div class="line"></div></div>
+            <div class="line">พยายามไล่เช็กพฤติกรรม MRO และแก้ปัญหา Method Collision จนเข้าใจการทำงานจริงของ Python</div><div class="line"></div></div>
     </div>
 
     <h2>เกณฑ์การให้คะแนน</h2>

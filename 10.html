@@ -169,9 +169,9 @@
     </p>
 
     <div class="meta">
-        <div>ชื่อ-นามสกุล: </div>
-        <div>รหัสนักศึกษา: </div>
-        <div>ชั้นปี/ห้อง: </div>
+        <div>ชื่อ-นามสกุล: จิรเมธ วงษ์กัณหา</div>
+        <div>รหัสนักศึกษา: 674259004</div>
+        <div>ชั้นปี/ห้อง: 67/50</div>
         <div>คะแนน: /50</div>
     </div>
 
@@ -195,9 +195,9 @@
         </p>
     </div>
     <div class="q"><p>1) คุณรู้สึกอย่างไรกับเรื่องนี้ และระหว่าง “คนที่แฮก” กับ “ระบบที่ทำให้การแฮกคุ้มค่า” คุณคิดว่าใครควรรับผิดชอบมากกว่ากัน เพราะเหตุใด</p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">รู้สึกสะเทือนใจ / ผู้รับผิดชอบ: ระบบที่ทำให้การแฮกคุ้มค่า (ผู้พัฒนา) เพราะชุ่ยเก็บ plain text และละเลยความปลอดภัยพื้นฐาน ทำลายความเชื่อมั่นผู้ใช้</div><div class="line"></div></div>
     <div class="q"><p>2) หากโค้ดทั้งหมดอยู่ในฟังก์ชันเดียว 300 บรรทัด ใครจะกล้าแก้ไขมันเมื่อต้องเปลี่ยนอัลกอริทึม hash หรือย้ายฐานข้อมูล</p>
-        <div class="line"></div></div>
+        <div class="line">ไม่มีใครกล้าแก้ เพราะโค้ด God Function 300 บรรทัดผูกแน่นกันหมด แก้จุดหนึ่งอาจทำส่วนอื่นพังโดยไม่รู้ตัว</div></div>
 
     <!-- Mentor: Storytelling + Decoding Success -->
     <h2> เรื่องเล่าจากพี่เลี้ยง: “plain text ที่ไม่เคยถูกตั้งใจให้หลุด”</h2>
@@ -244,11 +244,11 @@ def register_student(data: dict) -> str:
     </div>
 
     <div class="q"><p>1) จงระบุ “ระเบิดเวลา” ในโค้ดนี้ให้ครบที่สุด (ความปลอดภัย, การทดสอบ, การบำรุงรักษา) และแต่ละลูกจะระเบิดเมื่อใด</p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">ความปลอดภัย: เก็บพาสเวิร์ดแบบ Plain Text (ระเบิดเมื่อ DB รั่ว)</div><div class="line">การทดสอบ: โค้ดผูกติดกับ SQLite DB จริง ทำ Automated Test ยาก (ระเบิดเมื่อเขียน Unit Test)</div><div class="line">การบำรุงรักษา: God Function มัดรวม Validate, Hash, DB ไว้ในฟังก์ชันเดียว (ระเบิดเมื่อต้องการเปลี่ยน DB หรือกติกา)</div></div>
     <div class="q"><p>2) คุณจะผ่า god function นี้ออกเป็นชิ้นส่วนที่มีหน้าที่ชัดเจนอย่างไร และชิ้นใดควรอยู่หลัง ABC เพื่อให้สลับ/ทดสอบได้</p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">แยกเป็น Validator, PasswordHasher, UserRepository โดยซ่อน PasswordHasher และ UserRepository ไว้หลัง ABC เพื่อให้ Mock ทดสอบได้ง่าย</div><div class="line"></div></div>
     <div class="q"><p>3) ลองให้ AI เสนอวิธี refactor ฟังก์ชันนี้มา 3 วิธี แล้วถกกับเพื่อน: วิธีใดน่าเชื่อถือที่สุด และคำตอบของ AI เชื่อถือได้มากน้อยเพียงใด (ฟังเพื่อนให้จบก่อนสรุปนะ)</p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">3 วิธี: 1. ใช้ Dependency Injection 2. แยก Helper Functions 3. ใช้ Repository Pattern / น่าเชื่อถือสุด: Dependency Injection + Repository Pattern เพราะแยกความรับผิดชอบและทดสอบได้จริง</div><div class="line"></div></div>
 
     <!-- Teacher: Knowledge Box (5%) -->
     <div class="knowledge">
@@ -347,17 +347,17 @@ classDiagram
 
     <h2>ส่วนที่ 1: อ่านแผนภาพแล้วตอบคำถาม (10 คะแนน)</h2>
     <div class="q"><p>1) RegisterUserService ทำหน้าที่เป็น Use Case Controller หมายความว่าอย่างไร <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">เป็นตัวคุมลำดับการทำงานของ Use Case ลงทะเบียนสมาชิก โดยคอยประสานงานระหว่าง Object ต่างๆ แต่ไม่ลงไปจัดการรายละเอียดเชิงเทคนิคเอง</div><div class="line"></div></div>
     <div class="q"><p>2) ลูกศร “injected” จาก RegisterUserService ไปยัง UserRepository และ PasswordHasher หมายถึงอะไร และเหตุใด Service จึงไม่ควรสร้าง Repository เอง <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">injected: ส่ง Dependency เข้ามาทาง __init__ / ไม่ควรสร้างเอง: เพื่อลด Coupling ตามหลัก DIP ทำให้สลับ Implementation หรือ Mock ทดสอบได้ง่าย</div><div class="line"></div></div>
     <div class="q"><p>3) Email «dataclass frozen» มีบทบาทอย่างไรใน Use Case นี้ (ป้าย validates) <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">ทำหน้าที่เป็น Value Object ช่วยตรวจสอบความถูกต้อง (Validate) ของอีเมลตั้งแต่ตอนสร้าง และป้องกันไม่ให้แก้ไขข้อมูลได้ภายหลัง (frozen)</div><div class="line"></div></div>
     <div class="q"><p>4) ลูกศร “raises” ชี้ไปยัง ValueError หมายถึงการป้องกันกรณีใดบ้าง <span class="pts">1 คะแนน</span></p>
-        <div class="line"></div></div>
+        <div class="line">ป้องกันกรณีข้อมูลอินพุตไม่ถูกต้อง เช่น รูปแบบอีเมลผิดพลาด เพื่อหยุดการทำงานทันทีไม่ให้สร้างข้อมูลที่ผิดหลุดเข้าสู่ระบบ</div></div>
     <div class="q"><p>5) ScryptPasswordHasher ทำหน้าที่เป็น Strategy อย่างไร และการเพิ่ม hasher ใหม่สอดคล้องกับ OCP อย่างไร <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">Strategy: แยกอัลกอริทึมการ Hash ออกมา / สอดคล้อง OCP: เพิ่ม Hasher ใหม่ได้โดยสร้างคลาสใหม่ที่สืบทอด PasswordHasher โดยไม่ต้องแก้โค้ดใน Service เดิม</div><div class="line"></div></div>
     <div class="q"><p>6) ป้าย “creates” บนลูกศรจาก RegisterUserService ไปยัง User หมายถึงอะไรตามหลัก GRASP Creator <span class="pts">1 คะแนน</span></p>
-        <div class="line"></div></div>
+        <div class="line">Service เป็นผู้สร้าง User เพราะมีข้อมูลที่จำเป็นครบถ้วนในการประกอบเป็น User object (ตามหลัก GRASP Creator)</div></div>
 
     <h2>ส่วนที่ 2: วิเคราะห์โค้ด (10 คะแนน)</h2>
 <pre class="code">
@@ -467,13 +467,13 @@ print("Registered:", student.email)
 print("Hash verified:", ScryptPasswordHasher().verify("StudentPass123!", student.password_hash))
 </pre>
     <div class="q"><p>1) โค้ดส่วนใดแสดงให้เห็นว่าระบบไม่เก็บรหัสผ่านแบบ Plain Text จงอธิบาย <span class="pts">3 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">ส่วน ScryptPasswordHasher.hash() และบรรทัด password_hash = self._hasher.hash(password) ใน Service โดยแปลงรหัสผ่านเป็นค่า Hash ร่วมกับ Salt ก่อนสร้าง Object User และบันทึกลง Database</div><div class="line"></div></div>
     <div class="q"><p>2) การเรียก <code>register(680002, 'invalid-email', 'StudentPass123!')</code> จะเกิดอะไรขึ้น และข้อมูลจะถูกบันทึกหรือไม่ <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">เกิด ValueError: Invalid email address. จากคลาส Email และข้อมูลจะไม่ถูกบันทึกเนื่องจากโปรแกรมจะหยุดทำงานทันทีในขั้นตอน Validation ก่อนถึงบรรทัดบันทึกข้อมูล</div><div class="line"></div></div>
     <div class="q"><p>3) การเรียก <code>register(680003, 'valid@example.ac.th', 'short')</code> จะเกิดอะไรขึ้น เหตุใดจึงกำหนดความยาวขั้นต่ำ 12 ตัวอักษร <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">เกิด ValueError: Password must be at least 12 characters. / ที่กำหนดขั้นต่ำ 12 ตัวเพื่อป้องกันการคาดเดารหัสผ่านและการโจมตีแบบ Brute Force หรือ Dictionary Attack</div><div class="line"></div></div>
     <div class="q"><p>4) การที่ Service รับ UserRepository เป็น ABC ช่วยให้การเขียน Unit Test ง่ายขึ้นอย่างไร <span class="pts">3 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">ช่วยให้สามารถสร้าง Fake/Mock Repository มาฉีด (Inject) แทนฐานข้อมูลจริงได้ ทำให้ทดสอบ Unit Test ได้รวดเร็ว โดยไม่ต้องเชื่อมต่อกับ Database จริง</div><div class="line"></div></div>
 
     <h2>ส่วนที่ 3: เติมโค้ดในช่องว่าง (12 คะแนน)</h2>
 <pre class="code">
@@ -504,9 +504,9 @@ class RegisterUserService:
     <table>
         <thead><tr><th>ช่องที่</th><th>คำตอบ</th><th>ช่องที่</th><th>คำตอบ</th></tr></thead>
         <tbody>
-            <tr><td>(1)</td><td class="fill"></td><td>(4)</td><td class="fill"></td></tr>
-            <tr><td>(2)</td><td class="fill"></td><td>(5)</td><td class="fill"></td></tr>
-            <tr><td>(3)</td><td class="fill"></td><td>(6)</td><td class="fill"></td></tr>
+            <tr><td>(1)</td><td class="fill">token_hex</td><td>(4)</td><td class="fill">ValueError</td></tr>
+            <tr><td>(2)</td><td class="fill">UserRepository</td><td>(5)</td><td class="fill">hash</td></tr>
+            <tr><td>(3)</td><td class="fill">from_string</td><td>(6)</td><td class="fill">save</td></tr>
         </tbody>
     </table>
 
@@ -514,35 +514,35 @@ class RegisterUserService:
     <table>
         <thead><tr><th style="width:42%;">Test Case</th><th>ผลลัพธ์ที่คาดหวัง</th><th>ผลลัพธ์จริง</th><th style="width:10%;">ผ่าน?</th></tr></thead>
         <tbody>
-            <tr><td>register(680001, 'student@example.ac.th', 'StudentPass123!')</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-            <tr><td>register(680002, 'invalid-email', 'StudentPass123!')</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-            <tr><td>register(680003, 'valid@example.ac.th', 'short')</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-            <tr><td>register(680001, 'another@example.ac.th', 'StudentPass123!') (id ซ้ำ)</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-            <tr><td>hasher.verify('StudentPass123!', student.password_hash)</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-            <tr><td>len(repo.all()) หลังสมัครสำเร็จ 1 คน</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+            <tr><td>register(680001, 'student@example.ac.th', 'StudentPass123!')</td><td class="fill">User(id=680001, email='student@example.ac.th', password_hash='scrypt$...')</td><td class="fill">User(id=680001, email='student@example.ac.th', password_hash='scrypt$...')</td><td class="fill">ผ่าน</td></tr>
+            <tr><td>register(680002, 'invalid-email', 'StudentPass123!')</td><td class="fill">ValueError: Invalid email address.</td><td class="fill">ValueError: Invalid email address.</td><td class="fill">ผ่าน</td></tr>
+            <tr><td>register(680003, 'valid@example.ac.th', 'short')</td><td class="fill">ValueError: Password must be at least 12 characters.</td><td class="fill">ValueError: Password must be at least 12 characters.</td><td class="fill">ผ่าน</td></tr>
+            <tr><td>register(680001, 'another@example.ac.th', 'StudentPass123!') (id ซ้ำ)</td><td class="fill">ValueError: Student ID already exists.</td><td class="fill">ValueError: Student ID already exists.</td><td class="fill">ผ่าน</td></tr>
+            <tr><td>hasher.verify('StudentPass123!', student.password_hash)</td><td class="fill">True</td><td class="fill">True</td><td class="fill">ผ่าน</td></tr>
+            <tr><td>len(repo.all()) หลังสมัครสำเร็จ 1 คน</td><td class="fill">1</td><td class="fill">1</td><td class="fill">ผ่าน</td></tr>
         </tbody>
     </table>
 
     <h2>ส่วนที่ 5: สะท้อนคิดเชิงออกแบบ OOAD (6 คะแนน)</h2>
     <div class="q"><p>1) Use Case นี้สะท้อนหลัก Security by Design อย่างไร จงยกตัวอย่างอย่างน้อย 2 จุด <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">1. เข้ารหัสพาสเวิร์ดด้วย Scrypt (พร้อม Salt) ก่อนบันทึกเสมอ</div><div class="line">2. Validate ความยาวพาสเวิร์ด ($\ge 12$ ตัว) และรูปแบบอีเมลผ่าน Value Object ทันทีตั้งแต่รับอินพุต</div></div>
     <div class="q"><p>2) จงอธิบายแนวทางเขียน Unit Test โดยใช้ FakeUserRepository ที่ implements UserRepository เดียวกัน <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">สร้าง FakeUserRepository ที่เก็บข้อมูลใน Memory เพื่อ Inject เข้า Service ทำให้ทดสอบ Register Flow ได้รวดเร็วและเป็นอิสระจาก Database จริง</div><div class="line"></div></div>
     <div class="q"><p>3) เหตุใดในระบบจริงจึงควรแยก password_hash ไปไว้ใน Credential Entity แทนการเก็บใน User โดยตรง <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">เพื่อแยกความรับผิดชอบ (SRP) และความปลอดภัย โดยป้องกันไม่ให้ข้อมูลความลับร่วมนิ่งไปกับ Profile ทั่วไป และรองรับการเปลี่ยนวิธี Auth (เช่น OAuth/SSO) ได้ง่ายขึ้น</div><div class="line"></div></div>
 
     <!-- Facilitator: Future -->
     <h2><span class="tag3f">Future</span> นำสิ่งค้นพบไปสู่อนาคต</h2>
     <div class="q"><p>1) ในโปรเจกต์ถัดไปของคุณ ฟังก์ชันใดคือ “god function คนใหม่” (ทุกอย่างผสมในที่เดียว) และคุณจะผ่ามันเป็น Controller + ชิ้นส่วนหลัง ABC อย่างไร</p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">God Function: ฟังก์ชันสั่งซื้อสินค้า (ผูก Validate, DB, Payment, Email) / วิธีผ่า: ใช้ CheckoutController คุม Flow แล้วแยก PaymentGateway กับ NotificationService ไว้หลัง ABC</div><div class="line"></div></div>
     <div class="q"><p>2) เขียน commitments สั้น ๆ 2 ข้อ เกี่ยวกับนิสัยความปลอดภัย (เช่น “plain text ต้องไม่ผ่านโค้ดของฉัน”) ที่คุณจะยึดถือตลอดอาชีพ</p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">1. Plain text password จะต้องถูก Hash ทันทีที่ขอบเขตของระบบ และไม่มีวันหลุดไปเก็บลง Database</div><div class="line">2. จะไม่ผูก Business Logic ไว้กับ External Dependency โดยตรง แต่จะซ่อนไว้หลัง Interface/ABC เสมอ</div></div>
 
     <!-- Coach: Reflect + Celebration -->
     <div class="coach">
         <strong>🪞 มุมสะท้อนคิดของโค้ช:</strong>
         <div class="q"><p>คุณเดินทางครบทั้ง 10 ใบงานแล้ว! ชมตัวเองสำหรับความพยายามที่ยิ่งใหญ่ที่สุด 1 เรื่อง แล้วบันทึกว่า “หลักการใดที่จะเปลี่ยนวิธีเขียนโค้ดของคุณไปตลอดกาล”</p>
-            <div class="line"></div><div class="line"></div></div>
+            <div class="line">พยายามทำความเข้าใจและ Refactor โค้ดจนเห็นภาพการแยก Object ที่ถูกต้องตามหลัก SOLID และ OOAD</div><div class="line"></div></div>
     </div>
 
     <div class="celebrate">

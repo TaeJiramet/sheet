@@ -154,9 +154,9 @@
     </p>
 
     <div class="meta">
-        <div>ชื่อ-นามสกุล: </div>
-        <div>รหัสนักศึกษา: </div>
-        <div>ชั้นปี/ห้อง: </div>
+        <div>ชื่อ-นามสกุล: จิรเมธ วงษ์กัณหา </div>
+        <div>รหัสนักศึกษา: 674259004</div>
+        <div>ชั้นปี/ห้อง: 67/50</div>
         <div>คะแนน: /50</div>
     </div>
 
@@ -179,9 +179,9 @@
         </p>
     </div>
     <div class="q"><p>1) คุณรู้สึกอย่างไรกับเรื่องนี้ และความผิดพลาดนี้เกิดจาก “คนพิมพ์ผิด” หรือจาก “ระบบที่ยอมให้ค่าแบบเดียวกันมีความหมายต่างกัน” มากกว่ากัน</p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">รู้สึกเสียดายแทนนักศึกษา เกิดจาก “ระบบที่ไม่จัดการมาตรฐานข้อมูล” มากกว่า เพราะระบบควรทำ Normalize (ตัดช่องว่าง/แปลงตัวพิมพ์เล็ก) ตั้งแต่แรก</div><div class="line"></div></div>
     <div class="q"><p>2) หากแต่ละโมดูลตรวจสอบอีเมล “คนละแบบ” ใครควรเป็นเจ้าของกฎที่แท้จริงของคำว่า “อีเมลที่ถูกต้อง”</p>
-        <div class="line"></div></div>
+        <div class="line">Value Object ของ Email เพียงจุดเดียว (Single Source of Truth) เพื่อบังคับใช้กฎเดียวกันทั้งระบบ</div></div>
 
     <!-- Mentor: Storytelling + Decoding Success -->
     <h2> เรื่องเล่าจากพี่เลี้ยง: “กฎ 12 แห่งที่ไม่มีใครเหมือนกัน”</h2>
@@ -228,11 +228,11 @@ b = 'student@example.ac.th'
     </div>
 
     <div class="q"><p>1) เหตุใดฟังก์ชันทั้งสองจึง “เห็น” อีเมลเดียวกันต่างกัน และความเสี่ยงของการมีกฎหลายแห่งคืออะไร</p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">เพราะไม่มีการ Normalize (ลบช่องว่าง/แปลงเป็นตัวพิมพ์เล็ก) ก่อนเปรียบเทียบ ความเสี่ยงคือข้อมูลซ้ำซ้อน ระบบมองเป็นคนละคน และแก้ไขกฎได้ยากเพราะกระจายอยู่หลายแห่ง</div><div class="line"></div></div>
     <div class="q"><p>2) คุณจะออกแบบอย่างไรให้ “กฎของอีเมล” อยู่ในที่เดียว และทุกโมดูลได้ประโยชน์โดยอัตโนมัติ</p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">สร้าง Value Object (คลาส Email) ที่ทำ Validate และ Normalize ข้อมูลตั้งแต่ตอนสร้างเพียงจุดเดียว แล้วให้ทุกโมดูลเรียกใช้คลาสนี้</div><div class="line"></div></div>
     <div class="q"><p>3) ลองให้ AI เสนอวิธีรวมศูนย์การ validate อีเมลมา 3 วิธี แล้วถกกับเพื่อน: วิธีใดน่าเชื่อถือที่สุด และคำตอบของ AI เชื่อถือได้มากน้อยเพียงใด (ฟังเพื่อนให้จบก่อนสรุปนะ)</p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">3 วิธีคือ ใช้ Value Object, ใช้ Custom Decorator/Validator และใช้ Pydantic Schema โดยวิธี Value Object</div><div class="line">น่าเชื่อถือที่สุดเพราะการันตีข้อมูลถูกต้องตลอด Lifecycle ส่วน AI เชื่อถือได้ดีแต่ต้องเลือกวิธีให้เหมาะกับโครงสร้างระบบ</div></div>
 
     <!-- Teacher: Knowledge Box (5%) -->
     <div class="knowledge">
@@ -279,17 +279,17 @@ classDiagram
 
     <h2>ส่วนที่ 1: อ่านแผนภาพแล้วตอบคำถาม (10 คะแนน)</h2>
     <div class="q"><p>1) «dataclass frozen» ที่กำกับคลาส Email หมายความว่าอย่างไร และเหตุใด Immutability จึงสำคัญต่อ Value Object <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">หมายถึง Instance ของ Email ไม่สามารถแก้ไขค่าได้หลังสร้างขึ้น สำคัญต่อ Value Object เพราะช่วยการันตีความถูกต้องของข้อมูล (Thread-safe) และป้องกันไม่ให้ถูกแอบแก้ไขค่ากลางทาง</div><div class="line"></div></div>
     <div class="q"><p>2) เมธอด <code>from_string(value)</code> มีบทบาทอะไร และรูปแบบนี้เรียกว่าอะไร <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">ทำหน้าที่สร้าง Instance ของ Email จากข้อความ โดยเรียกรูปแบบนี้ว่า Factory Method (หรือ Static Factory Method)</div><div class="line"></div></div>
     <div class="q"><p>3) <code>__post_init__()</code> ใน frozen dataclass มีบทบาทใด และเหตุใดจึงต้องใช้ออปเจกต์ <code>object.__setattr__</code> ในการแก้ค่า <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">ทำหน้าที่ตรวจสอบ (Validate) และแปลงรูปแบบข้อมูล (Normalize) หลังสร้างวัตถุ ต้องใช้ object.__setattr__ เพราะ frozen=True ห้ามไม่ให้แก้ไข Attribute แบบปกติ</div><div class="line"></div></div>
     <div class="q"><p>4) ลูกศร “raises” ชี้ไปยัง ValueError หมายถึงพฤติกรรมใด และเกิดขึ้นเมื่อใด <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">หมายถึงการโยน Exception เมื่อพบว่ารูปแบบอีเมลไม่ถูกต้องตามกฎ (เช่น ไม่มี @ หรือโดเมนไม่สมบูรณ์)</div><div class="line"></div></div>
     <div class="q"><p>5) เหตุใดเมธอด equals(other) จึงเปรียบเทียบด้วย “ค่า” แทน identity ของออบเจกต์ <span class="pts">1 คะแนน</span></p>
-        <div class="line"></div></div>
+        <div class="line">เพราะ Value Object ไม่มี Identity (ID) ประจำตัว ความเท่ากันจึงวัดจาก "ค่าของข้อมูลภายใน" เท่านั้น</div></div>
     <div class="q"><p>6) เมธอด <code>__str__()</code> มีประโยชน์อย่างไรต่อการใช้งานจริง <span class="pts">1 คะแนน</span></p>
-        <div class="line"></div></div>
+        <div class="line">ช่วยให้สามารถแปลงวัตถุ Email ออกมาเป็น String เพื่อแสดงผลหรือใช้งานร่วมกับฟังก์ชันอื่นได้ง่าย</div></div>
 
     <h2>ส่วนที่ 2: วิเคราะห์โค้ด (10 คะแนน)</h2>
 <pre class="code">
@@ -325,13 +325,13 @@ another_email = Email.from_string("student@example.ac.th")
 print(student_email.equals(another_email))
 </pre>
     <div class="q"><p>1) ผลลัพธ์ของ <code>Email.from_string("Student@Example.ac.th ")</code> คืออะไร จงอธิบายการทำงานทีละขั้นตอน <span class="pts">3 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">ได้ Instance ของ Email ที่มีค่า value = "student@example.ac.th"</div><div class="line">1. เรียก from_string สร้าง Object 2. เข้า __post_init__ ตัดช่องว่าง (strip) และแปลงเป็นตัวพิมพ์เล็ก (lower)</div><div class="line">3. ตรวจสอบ Regex แล้วผ่าน 4. บันทึกค่าใหม่ด้วย object.__setattr__</div></div>
     <div class="q"><p>2) การเรียก <code>Email.from_string("student@invalid")</code> จะเกิดอะไรขึ้น เพราะเหตุใด <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">เกิด ValueError("Invalid email address.") เพราะค่า "student@invalid" ไม่มีนามสกุลโดเมน (ไม่มีจุด .) ทำให้ไม่ผ่านการตรวจ Regex ใน __post_init__</div><div class="line"></div></div>
     <div class="q"><p>3) เหตุใด <code>equals</code> ระหว่าง "Student@Example.ac.th " กับ "student@example.ac.th" จึงคืนค่า True <span class="pts">3 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">เพราะข้อมูลทั้งสองถูก Normalize (ตัดช่องว่างและแปลงเป็นตัวพิมพ์เล็ก) ตั้งแต่ขั้นตอนสร้าง Object ทำให้ value ภายในของทั้งคู่กลายเป็น "student@example.ac.th" เท่ากันพอดี</div><div class="line"></div></div>
     <div class="q"><p>4) หากพยายามแก้ไข <code>student_email.value = "x@y.z"</code> จะเกิดอะไรขึ้น เพราะเหตุใดจึงออกแบบเป็น frozen <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">เกิด FrozenInstanceError ออกแบบเป็น frozen เพื่อทำให้วัตถุเป็น Immutable ป้องกันไม่ให้ข้อมูลถูกแก้ไขภายนอกหลังจากผ่านการ Validate แล้ว</div><div class="line"></div></div>
 
     <h2>ส่วนที่ 3: เติมโค้ดในช่องว่าง (12 คะแนน)</h2>
 <pre class="code">
@@ -356,9 +356,9 @@ class Email:
     <table>
         <thead><tr><th>ช่องที่</th><th>คำตอบ</th><th>ช่องที่</th><th>คำตอบ</th></tr></thead>
         <tbody>
-            <tr><td>(1)</td><td class="fill"></td><td>(4)</td><td class="fill"></td></tr>
-            <tr><td>(2)</td><td class="fill"></td><td>(5)</td><td class="fill"></td></tr>
-            <tr><td>(3)</td><td class="fill"></td><td>(6)</td><td class="fill"></td></tr>
+            <tr><td>(1)</td><td class="fill">frozen=True</td><td>(4)</td><td class="fill">fullmatch</td></tr>
+            <tr><td>(2)</td><td class="fill">__post_init__</td><td>(5)</td><td class="fill">object</td></tr>
+            <tr><td>(3)</td><td class="fill">lower</td><td>(6)</td><td class="fill">classmethod</td></tr>
         </tbody>
     </table>
 
@@ -366,35 +366,35 @@ class Email:
     <table>
         <thead><tr><th style="width:42%;">Test Case</th><th>ผลลัพธ์ที่คาดหวัง</th><th>ผลลัพธ์จริง</th><th style="width:10%;">ผ่าน?</th></tr></thead>
         <tbody>
-            <tr><td>Email.from_string('Student@Example.ac.th ') แล้ว str()</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-            <tr><td>Email.from_string('invalid-email')</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-            <tr><td>equals ระหว่าง ' a@b.co ' กับ 'A@B.CO'</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-            <tr><td>Email.from_string('')</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-            <tr><td>print(email) (ใช้ __str__ โดยอ้อม)</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-            <tr><td>email.value = 'x@y.z' (พยายามแก้ไขค่า)</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+            <tr><td>Email.from_string('Student@Example.ac.th ') แล้ว str()</td><td class="fill">'student@example.ac.th'</td><td class="fill">'student@example.ac.th'</td><td class="fill">ผ่าน</td></tr>
+            <tr><td>Email.from_string('invalid-email')</td><td class="fill">เกิด ValueError</td><td class="fill">เกิด ValueError</td><td class="fill">ผ่าน</td></tr>
+            <tr><td>equals ระหว่าง ' a@b.co ' กับ 'A@B.CO'</td><td class="fill">True</td><td class="fill">True</td><td class="fill">ผ่าน</td></tr>
+            <tr><td>Email.from_string('')</td><td class="fill">เกิด ValueError</td><td class="fill">เกิด ValueError</td><td class="fill">ผ่าน</td></tr>
+            <tr><td>print(email) (ใช้ __str__ โดยอ้อม)</td><td class="fill">แสดงอีเมลที่ Normalize แล้ว</td><td class="fill">แสดงอีเมลที่ Normalize แล้ว</td><td class="fill">ผ่าน</td></tr>
+            <tr><td>email.value = 'x@y.z' (พยายามแก้ไขค่า)</td><td class="fill">เกิด FrozenInstanceError</td><td class="fill">เกิด FrozenInstanceError</td><td class="fill">ผ่าน</td></tr>
         </tbody>
     </table>
 
     <h2>ส่วนที่ 5: สะท้อนคิดเชิงออกแบบ OOAD (6 คะแนน)</h2>
     <div class="q"><p>1) Email Value Object ช่วยลดการเขียนกฎตรวจสอบซ้ำซ้อน (DRY) ในระบบได้อย่างไร <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">รวบรวมกฎการตรวจสอบ (Validate) และปรับรูปแบบ (Normalize) ไว้ที่คลาส Email จุดเดียว ทำให้โมดูลอื่นเรียกใช้ได้ทันทีโดยไม่ต้องเขียนโค้ดเช็คซ้ำซ้อนกันหลายแห่ง (ตรงตามหลัก DRY)</div><div class="line"></div></div>
     <div class="q"><p>2) เหตุใด Immutability จึงสำคัญต่อ Value Object จงยกตัวอย่างปัญหาหากค่าถูกแก้ไขได้หลังสร้าง <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">ป้องกันข้อมูลถูกแก้ไขกลางทางจนกลายเป็นค่าที่ไม่ถูกต้อง ตัวอย่างปัญหา: หากถูกแก้ไขแอบใส่ค่าว่างหรืออีเมลผิดรูปแบบหลังสร้าง จะทำให้ระบบทำงานผิดพลาดเพราะเชื่อไปแล้วว่าข้อมูลถูกต้อง</div><div class="line"></div></div>
     <div class="q"><p>3) Email สามารถนำไปใช้ร่วมกับ Use Case อื่น (เช่น RegisterUserService ข้อ 10) ได้อย่างไร และดีอย่างไร <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">การนำไปใช้: ส่งเป็น Parameter หรือ Type Hint ให้กับ Service (เช่น register(email: Email)) / ข้อดี: การันตีได้ทันทีว่าอีเมลที่ส่งเข้ามาได้รับการตรวจสอบและถูกต้องเสมอโดยไม่ต้องเขียนโค้ดเช็คซ้ำใน Service</div><div class="line"></div></div>
 
     <!-- Facilitator: Future -->
     <h2><span class="tag3f">Future</span> นำสิ่งค้นพบไปสู่อนาคต</h2>
     <div class="q"><p>1) ในโปรเจกต์ Python ถัดไปของคุณ ข้อมูลใดคือ “อีเมลคนใหม่” (มีกฎตรวจสอบและถูกเขียนซ้ำกระจายอยู่) และคุณจะเปลี่ยนมันให้เป็น Value Object อย่างไร</p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">ข้อมูลที่เป็นอีเมลคนใหม่: รหัสบัตรประชาชน/เบอร์โทรศัพท์ (ที่มีการเช็คความยาว/ตัวเลขกระจัดกระจาย) / วิธีเปลี่ยน: สร้าง dataclass frozen=True ห่อค่านั้นไว้ แล้วเช็ค Validation + Normalize ใน __post_init__ เพียงจุดเดียว</div><div class="line"></div></div>
     <div class="q"><p>2) เขียน commitments สั้น ๆ 2 ข้อ เกี่ยวกับนิสัย “validate ครั้งเดียว ณ จุดสร้าง และห้ามแก้ไขภายหลัง” ที่คุณจะนำไปใช้จริง</p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">1. จะบังคับตรวจสอบและปรับรูปแบบข้อมูลให้ถูกต้องตั้งแต่ขั้นตอนการสร้าง Object เสมอ (Fail Fast)</div><div class="line">2. จะใช้ @dataclass(frozen=True) สำหรับ Domain Data ที่ไม่ต้องการให้ถูกแก้ไขหลังสร้างขึ้นเสมอ</div></div>
 
     <!-- Coach: Reflect -->
     <div class="coach">
         <strong>🪞 มุมสะท้อนคิดของโค้ช:</strong>
         <div class="q"><p>ชมความพยายามของตัวเอง 1 เรื่อง แล้วบันทึก “คำถามที่ยังค้างอยู่ในหัวคุณ” เกี่ยวกับ Value Object หรือ immutability</p>
-            <div class="line"></div><div class="line"></div></div>
+            <div class="line">พยายามเรียนรู้เรื่อง Value Object</div><div class="line"></div></div>
     </div>
 
     <h2>เกณฑ์การให้คะแนน</h2>

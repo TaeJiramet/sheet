@@ -154,9 +154,9 @@
     </p>
 
     <div class="meta">
-        <div>ชื่อ-นามสกุล: </div>
-        <div>รหัสนักศึกษา: </div>
-        <div>ชั้นปี/ห้อง: </div>
+        <div>ชื่อ-นามสกุล: จิรเมธ วงษ์กัณหา </div>
+        <div>รหัสนักศึกษา:674259004 </div>
+        <div>ชั้นปี/ห้อง: 67/50</div>
         <div>คะแนน: /50</div>
     </div>
 
@@ -178,9 +178,9 @@
         </p>
     </div>
     <div class="q"><p>1) คุณรู้สึกอย่างไรกับเรื่องนี้ และความเจ็บปวดนี้เกิดจาก “คน” หรือจาก “โครงสร้างของโค้ด” มากกว่ากัน</p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">รู้สึกอึดอัดและเห็นใจนักศึกษา ปัญหาเกิดจาก “โครงสร้างของโค้ด” ที่ผูกติดกับที่เก็บข้อมูลถึง 23 แห่งจนแก้ไม่ทัน ทั้งที่ไม่มีใครเขียนโค้ดผิด</div><div class="line"></div></div>
     <div class="q"><p>2) หากวันแรกมีคนบอกว่า “เก็บลง dict ไปก่อน เดี๋ยวค่อยย้าย” คุณจะทำอย่างไรให้คำพูดนั้นไม่เป็นระเบิดเวลา</p>
-        <div class="line"></div></div>
+        <div class="line">ห่อ dict ไว้หลัง Interface / Repository Pattern ตั้งแต่วันแรก เพื่อให้โค้ดส่วนอื่นเรียกใช้ผ่าน “สัญญา” (Contract) ย้ายไป MySQL ได้ง่ายโดยไม่ต้องแก้โค้ดส่วนอื่น</div><div class="line"></div></div>
 
     <!-- Mentor: Storytelling + Decoding Success -->
     <h2> เรื่องเล่าจากพี่เลี้ยง: “คืนที่ต้องซ่อนข้อมูลคนไข้จากนักลงทุน”</h2>
@@ -235,11 +235,11 @@ print(store.all()[680001].email)
     </div>
 
     <div class="q"><p>1) เหตุใดการแก้ข้อมูลใน <code>data</code> จึงส่งผลถึงข้อมูลภายใน <code>store</code> ทั้งที่ <code>_students</code> ขึ้นต้นด้วย underscore</p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">เพราะเมธอด all() ส่งคืน reference (ตัวชี้ตำแหน่งในหน่วยความจำ) ของ dict ตัวเดิมออกไปโดยตรง</div><div class="line">ส่วน underscore เป็นเพียง convention แจ้งเตือน ไม่ได้ห้ามการแก้ไข mutable object</div></div>
     <div class="q"><p>2) คุณจะออกแบบ <code>all()</code> และตัว Entity อย่างไรให้ “คนภายนอกแก้ไขข้อมูลภายในไม่ได้เลย”</p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">เมธอด all() คืนค่าเป็น Shallow/Deep Copy (เช่น .copy()) หรือ Read-only view</div><div class="line">และออกแบบ Entity ให้เป็น Immutable (เช่น ใช้ Dataclass frozen=True หรือ Encapsulation ผ่าน Getter)</div></div>
     <div class="q"><p>3) ลองให้ AI เสนอวิธีป้องกันการแก้ไขข้อมูลภายในมา 3 วิธี แล้วถกกับเพื่อน: วิธีใดน่าเชื่อถือที่สุด และคำตอบของ AI เชื่อถือได้มากน้อยเพียงใด (ฟังเพื่อนให้จบก่อนสรุปนะ)</p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">3 วิธีคือ คืนค่าสำเนา (.copy()), ใช้ Read-only (MappingProxyType) และสร้าง DTO แบบ Immutable</div><div class="line">โดยวิธี .copy() น่าเชื่อถือที่สุดเพราะป้องกันแก้ไขข้อมูลจริงได้ตรงจุด ส่วน AI เชื่อถือได้ดีแต่ต้องเลือกใช้ให้เหมาะกับงาน</div></div>
 
     <!-- Teacher: Knowledge Box (5%) -->
     <div class="knowledge">
@@ -294,17 +294,17 @@ classDiagram
 
     <h2>ส่วนที่ 1: อ่านแผนภาพแล้วตอบคำถาม (10 คะแนน)</h2>
     <div class="q"><p>1) «ABC» UserRepository ทำหน้าที่อะไรในระบบ และเหตุใดต้องแยก “สัญญา” ออกจาก implementation <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">เป็น Abstract Class (Interface) กำหนดสัญญามาตรฐานการเข้าถึงข้อมูล</div><div class="line">แยกออกเพื่อลด Coupling (DIP) ให้สลับเปลี่ยนวิธีจัดการข้อมูลได้โดยไม่กระทบโค้ดส่วนอื่น</div></div>
     <div class="q"><p>2) ลูกศร “implements” จาก InMemoryUserRepository ชี้ไปยัง UserRepository หมายถึงอะไรในเชิงโค้ด Python <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">หมายถึง InMemoryUserRepository สืบทอด (Inherit) มาจาก UserRepository</div><div class="line">และต้องเขียนโค้ดรองรับทุกเมธอดที่กำหนดไว้</div></div>
     <div class="q"><p>3) «dataclass frozen» ที่กำกับคลาส User หมายความว่าอย่างไร และ User จัดเป็น Entity ต่างจาก Value Object อย่างไร <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">หมายถึง Instance ของ User เป็น Immutable (แก้ไขค่าไม่ได้) โดยจัดเป็น Entity</div><div class="line">เพราะมี id ระบุตัวตนเฉพาะ ต่างจาก Value Object ที่วัดจากค่าของข้อมูล</div></div>
     <div class="q"><p>4) เมธอด find_by_id คืนค่าเป็น “User or None” การคืน None สื่อความหมายว่าอย่างไร <span class="pts">1 คะแนน</span></p>
-        <div class="line"></div></div>
+        <div class="line">สื่อว่าหาข้อมูลผู้ใช้ที่มี id นั้นๆ ในระบบไม่พบ</div></div>
     <div class="q"><p>5) ลูกศร “stores” จาก InMemoryUserRepository ไปยัง User หมายถึงอะไร และใช้โครงสร้างข้อมูลใดในการเก็บ <span class="pts">1 คะแนน</span></p>
-        <div class="line"></div></div>
+        <div class="line">หมายถึงการเก็บหรืออ้างอิง Object ของ User ไว้ภายใน โดยใช้โครงสร้างข้อมูลแบบ Dictionary (dict[int, User])</div></div>
     <div class="q"><p>6) หากในอนาคตต้องการเปลี่ยนไปเก็บข้อมูลในฐานข้อมูล MySQL โค้ดส่วนใดต้องเปลี่ยนแปลงบ้าง <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">สร้าง Classใหม่ชื่อ MySQLUserRepository ที่สืบทอด UserRepository</div><div class="line">โดยไม่ต้องแก้ไขโค้ด Interface เดิม (ตามหลัก OCP)</div></div>
 
     <h2>ส่วนที่ 2: วิเคราะห์โค้ด (10 คะแนน)</h2>
 <pre class="code">
@@ -352,13 +352,13 @@ print(student)
 print(f"จำนวนนักศึกษาทั้งหมด: {len(repo.all())} คน")
 </pre>
     <div class="q"><p>1) เหตุใดเมธอด all() จึงใช้ <code>list(self._users.values())</code> แทนการคืนโครงสร้างภายในโดยตรง ป้องกันความเสี่ยงใด <span class="pts">3 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">เพื่อสร้าง list ใหม่ คืนค่าออกไป ป้องกันไม่ให้ภายนอกแก้ไขโครงสร้าง self._users (dict) โดยตรง</div><div class="line"></div></div>
     <div class="q"><p>2) การเรียก <code>repo.find_by_id(999999)</code> ให้ผลลัพธ์เป็นอะไร และโค้ดบรรทัดใดรับผิดชอบ <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div></div>
+        <div class="line">ได้ผลลัพธ์เป็น None โดยโค้ดบรรทัด return self._users.get(user_id)ในคลาส InMemoryUserRepository เป็นผู้รับผิดชอบ</div></div>
     <div class="q"><p>3) หาก save ผู้ใช้ที่มี id ซ้ำกับข้อมูลเดิมจะเกิดอะไรขึ้น เพราะเหตุใด <span class="pts">3 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">ข้อมูลเดิมจะถูกเขียนทับ (Overwrite) เพราะโครงสร้าง dict ใช้ user.id เป็น Key ซึ่ง Key ที่ซ้ำกันจะแทนที่ค่าเก่าทันที</div><div class="line"></div></div>
     <div class="q"><p>4) หากพยายามแก้ไข <code>user.email</code> หลังสร้างวัตถุแล้วจะเกิดอะไรขึ้น เพราะเหตุใดจึงออกแบบเป็น frozen <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">เกิด FrozenInstanceError (แก้ไขไม่ได้) ออกแบบเป็น frozen เพื่อป้องกันข้อมูลถดถอย (Mutation) และรักษาความปลอดภัยของ Entity</div><div class="line"></div></div>
 
     <h2>ส่วนที่ 3: เติมโค้ดในช่องว่าง (12 คะแนน)</h2>
 <pre class="code">
@@ -393,9 +393,9 @@ class InMemoryUserRepository(UserRepository):
     <table>
         <thead><tr><th>ช่องที่</th><th>คำตอบ</th><th>ช่องที่</th><th>คำตอบ</th></tr></thead>
         <tbody>
-            <tr><td>(1)</td><td class="fill"></td><td>(4)</td><td class="fill"></td></tr>
-            <tr><td>(2)</td><td class="fill"></td><td>(5)</td><td class="fill"></td></tr>
-            <tr><td>(3)</td><td class="fill"></td><td>(6)</td><td class="fill"></td></tr>
+            <tr><td>(1)</td><td class="fill">frozen=True</td><td>(4)</td><td class="fill">dict</td></tr>
+            <tr><td>(2)</td><td class="fill">ABC</td><td>(5)</td><td class="fill">get</td></tr>
+            <tr><td>(3)</td><td class="fill">abstractmethod</td><td>(6)</td><td class="fill">list</td></tr>
         </tbody>
     </table>
 
@@ -403,35 +403,35 @@ class InMemoryUserRepository(UserRepository):
     <table>
         <thead><tr><th style="width:42%;">Test Case</th><th>ผลลัพธ์ที่คาดหวัง</th><th>ผลลัพธ์จริง</th><th style="width:10%;">ผ่าน?</th></tr></thead>
         <tbody>
-            <tr><td>save(User(680001, 'student@example.ac.th')) แล้ว find_by_id(680001)</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-            <tr><td>find_by_id(999999)</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-            <tr><td>save เพิ่มอีก 1 คน แล้ว all()</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-            <tr><td>save(User(680001, 'new@example.ac.th')) แล้ว find_by_id(680001)</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-            <tr><td>lst = all(); แล้ว lst.append(User(1, 'x@y.z')) จากนั้นเรียก all() อีกครั้ง</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-            <tr><td>user.email = 'hack@x.y' (พยายามแก้ไข frozen dataclass)</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+            <tr><td>save(User(680001, 'student@example.ac.th')) แล้ว find_by_id(680001)</td><td class="fill">User(id=680001, email='student@example.ac.th')</td><td class="fill">User(id=680001, email='student@example.ac.th')</td><td class="fill">ผ่าน</td></tr>
+            <tr><td>find_by_id(999999)</td><td class="fill">None</td><td class="fill">None</td><td class="fill">ผ่าน</td></tr>
+            <tr><td>save เพิ่มอีก 1 คน แล้ว all()</td><td class="fill">คืนค่า list ของ User จำนวน 2 คน</td><td class="fill">คืนค่า list ของ User จำนวน 2 คน</td><td class="fill">ผ่าน</td></tr>
+            <tr><td>save(User(680001, 'new@example.ac.th')) แล้ว find_by_id(680001)</td><td class="fill">User(id=680001, email='new@example.ac.th')</td><td class="fill">User(id=680001, email='new@example.ac.th')</td><td class="fill">ผ่าน</td></tr>
+            <tr><td>lst = all(); แล้ว lst.append(User(1, 'x@y.z')) จากนั้นเรียก all() อีกครั้ง</td><td class="fill">จำนวนใน all() ยังเป็นเท่าเดิม (ข้อมูลไม่ถูกเปลี่ยน)</td><td class="fill">จำนวนใน all() ยังเป็นเท่าเดิม (ข้อมูลไม่ถูกเปลี่ยน)</td><td class="fill">ผ่าน</td></tr>
+            <tr><td>user.email = 'hack@x.y' (พยายามแก้ไข frozen dataclass)</td><td class="fill">เกิด FrozenInstanceError</td><td class="fill">เกิด FrozenInstanceError</td><td class="fill">ผ่าน</td></tr>
         </tbody>
     </table>
 
     <h2>ส่วนที่ 5: สะท้อนคิดเชิงออกแบบ OOAD (6 คะแนน)</h2>
     <div class="q"><p>1) Repository Pattern ช่วยลด coupling ระหว่าง Use Case กับเทคโนโลยีการจัดเก็บข้อมูลอย่างไร <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">แยก Business Logic ออกจาก Database โดยให้ Use Case เรียกผ่าน Interface (Contract) </div><div class="line">แทนการต่อตรง ทำให้สลับเทคโนโลยีจัดเก็บข้อมูลได้โดยไม่กระทบ Use Case</div></div>
     <div class="q"><p>2) “จุดที่เปลี่ยนแปลง” ในข้อนี้คืออะไร และการออกแบบนี้ปกป้องระบบด้วย Protected Variations อย่างไร <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">จุดที่เปลี่ยนแปลง: วิธีจัดเก็บข้อมูล (เช่น Memory, Database) / การปกป้อง: </div><div class="line">ห่อไว้หลัง Abstract Class (UserRepository) ทำให้สลับวิธีเก็บข้อมูลได้โดยไม่ต้องแก้โค้ดส่วนอื่น</div></div>
     <div class="q"><p>3) เมื่อต้องเขียน Unit Test ให้ RegisterUserService ABC UserRepository ช่วยให้การทดสอบง่ายขึ้นอย่างไร <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">ช่วยให้สร้าง Mock/Fake Repository มาทดสอบ Service ได้ทันที โดยไม่ต้องเชื่อมต่อฐานข้อมูลจริง</div><div class="line"></div></div>
 
     <!-- Facilitator: Future -->
     <h2><span class="tag3f">Future</span> นำสิ่งค้นพบไปสู่อนาคต</h2>
     <div class="q"><p>1) ในโปรเจกต์ Python ถัดไปของคุณ จุดใดคือ “การเข้าถึงที่เก็บข้อมูลโดยตรง” ที่จะกลายเป็นระเบิดเวลาเมื่อเปลี่ยนเทคโนโลยี และคุณจะห่อมันด้วย ABC อย่างไร</p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">จุดที่เป็นระเบิดเวลา: การเขียนคำสั่ง Database/dict ลงใน Service โดยตรง / การห่อ: สร้าง Abstract Class กำหนดเมธอดกลาง แล้วส่ง Repository ผ่าน Constructor (DI)</div><div class="line"></div></div>
     <div class="q"><p>2) เขียน commitments สั้น ๆ 2 ข้อ เกี่ยวกับนิสัย “ไม่คืนโครงสร้างภายในให้ภายนอก” ที่คุณจะนำไปใช้จริง</p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">1. จะไม่คืนค่า Reference ของ mutable object ภายในออกไปตรงๆ (ใช้ .copy() หรือ Read-only view แทน)</div><div class="line">2. จะออกแบบ Class Data Transfer ให้เป็น Immutable (เช่น frozen=True) เสมอ</div></div>
 
     <!-- Coach: Reflect -->
     <div class="coach">
         <strong>🪞 มุมสะท้อนคิดของโค้ช:</strong>
         <div class="q"><p>ชมความพยายามของตัวเอง 1 เรื่อง แล้วบันทึก “คำถามที่ยังค้างอยู่ในหัวคุณ” เกี่ยวกับ Repository หรือการปกป้องข้อมูล</p>
-            <div class="line"></div><div class="line"></div></div>
+            <div class="line">เข้าใจหลักการ Repository Patternเพิ่มขึ้น</div><div class="line"></div></div>
     </div>
 
     <h2>เกณฑ์การให้คะแนน</h2>

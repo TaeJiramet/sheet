@@ -154,9 +154,9 @@
     </p>
 
     <div class="meta">
-        <div>ชื่อ-นามสกุล: </div>
-        <div>รหัสนักศึกษา: </div>
-        <div>ชั้นปี/ห้อง: </div>
+        <div>ชื่อ-นามสกุล: จิรเมธ วงษ์กัณหา</div>
+        <div>รหัสนักศึกษา: 674259004</div>
+        <div>ชั้นปี/ห้อง: 67/50</div>
         <div>คะแนน: /50</div>
     </div>
 
@@ -180,9 +180,9 @@
         </p>
     </div>
     <div class="q"><p>1) คุณรู้สึกอย่างไรกับเรื่องนี้ และระหว่าง “คนที่แอบแก้ข้อมูล” กับ “ระบบที่ยอมให้แก้ได้” คุณคิดว่าใครควรรับผิดชอบมากกว่ากัน เพราะเหตุใด</p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">“ระบบที่ยอมให้แก้ไขได้” รับผิดชอบมากกว่า เพราะระบบที่ดีต้องปิดกั้นไม่ให้แอบแก้ข้อมูลสำคัญได้ตั้งแต่นักพัฒนาเขียนโค้ด</div><div class="line"></div></div>
     <div class="q"><p>2) การที่ “สูตรส่วนลด” ถูกฝังตายไว้ใน Order สร้างความเจ็บปวดให้ใครบ้าง เมื่อธุรกิจอยากเปลี่ยนโปรโมชัน</p>
-        <div class="line"></div></div>
+        <div class="line">เจ็บปวดทั้ง โปรแกรมเมอร์ (ไม่กล้าแก้โค้ดเพราะกลัวพัง) และ ฝ่ายการตลาด (เสียโอกาสธุรกิจเพราะปรับโปรโมชันไม่ได้)</div></div>
 
     <!-- Mentor: Storytelling + Decoding Success -->
     <h2> เรื่องเล่าจากพี่เลี้ยง: “วันที่แคมเปญ 3 ตัวตีกันในโค้ดเดียว”</h2>
@@ -231,11 +231,11 @@ print(order.total())
     </div>
 
     <div class="q"><p>1) ผลลัพธ์ที่ออกมาน่าแปลกใจอย่างไร และช่องโหว่ใดบ้างที่คุณพบ (ทั้งด้านข้อมูลและด้านนโยบาย)</p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">แปลกใจ: ยอดติดลบเพราะใส่จำนวน -99 ได้ / ช่องโหว่: ด้านข้อมูล (เปิดให้ภายนอกแอบแก้ items ได้ตรงๆ) และด้านนโยบาย (ฝังสูตรส่วนลดไว้ใน Order แบบ hardcode)</div><div class="line"></div></div>
     <div class="q"><p>2) คุณจะออกแบบอย่างไรให้ (ก) รายการสั่งซื้อถูกแอบแก้ไม่ได้ และ (ข) Order ไม่ต้องรู้จักสูตรส่วนลดแม้แต่สูตรเดียว</p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">(ก) ซ่อน items และคืนค่าเป็น Read-only หรือคัดลอกลิสต์ออกไป / (ข) แยกนโยบายส่วนลดออกไปเป็น Class/Strategy อื่น แล้วส่งเข้ามาคิดคำนวณแทน (Open-Closed Principle)</div><div class="line"></div></div>
     <div class="q"><p>3) ลองให้ AI เสนอวิธีแยกนโยบายส่วนลดออกจาก Order มา 3 วิธี แล้วถกกับเพื่อน: วิธีใดน่าเชื่อถือที่สุด และคำตอบของ AI เชื่อถือได้มากน้อยเพียงใด (ฟังเพื่อนให้จบก่อนสรุปนะ)</p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">3 วิธี: Strategy Pattern, Pass Discount Calculator/Function, Dependency Injection / น่าเชื่อถือสุด: Strategy Pattern เพราะเป็นระเบียบและขยายง่าย / เชื่อถือได้: ค่อนข้างสูงเพราะตรงตามหลักการออกแบบ OOAD</div><div class="line"></div></div>
 
     <!-- Teacher: Knowledge Box (5%) -->
     <div class="knowledge">
@@ -304,17 +304,17 @@ classDiagram
 
     <h2>ส่วนที่ 1: อ่านแผนภาพแล้วตอบคำถาม (10 คะแนน)</h2>
     <div class="q"><p>1) สัญลักษณ์สี่เหลี่ยมทึบ (composition) ด้าน Order ของความสัมพันธ์กับ OrderItem หมายถึงอะไร แตกต่างจาก aggregation อย่างไร <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">OrderItem ขึ้นตรงกับ Order สิ้นเชิง ลบ Order รายการก็ถูกลบด้วย ต่างจาก Aggregation ที่วัตถุลูกแยกอยู่เองได้</div><div class="line"></div></div>
     <div class="q"><p>2) เหตุใด OrderItem จึงเป็น «dataclass frozen» การออกแบบนี้ดีต่อระบบคำสั่งซื้ออย่างไร <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">ทำให้เป็น Immutable ห้ามแก้ไขข้อมูล เพื่อป้องกันการแอบเปลี่ยนราคาหรือจำนวนสินค้ากลางทาง</div><div class="line"></div></div>
     <div class="q"><p>3) ลูกศร “injected” จาก Order ชี้ไปยัง DiscountPolicy สื่อความหมายว่าอย่างไร <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">หมายถึงการส่ง DiscountPolicy เข้ามาจากภายนอกให้ Order ใช้งาน (Dependency Injection)</div><div class="line"></div></div>
     <div class="q"><p>4) ลูกศร “implements” จาก PercentageDiscount ไปยัง DiscountPolicy หมายถึงอะไร หากเพิ่มส่วนลดแบบจำนวนเงินคงที่ (FixedDiscount) ต้องแก้โค้ดส่วนใดบ้าง (OCP) <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">ความหมาย: สืบทอด Interface มาใช้งาน / การแก้โค้ด: ไม่ต้องแก้โค้ดเดิม แค่สร้าง class ใหม่ชื่อ FixedDiscount ได้เลย (ตามหลัก OCP)</div><div class="line"></div></div>
     <div class="q"><p>5) ลูกศร “raises” จาก OrderItem ชี้ไปยัง ValueError หมายถึงการตรวจสอบเงื่อนไขใดบ้าง <span class="pts">1 คะแนน</span></p>
-        <div class="line"></div></div>
+        <div class="line">เช็คความถูกต้อง เช่น จำนวนชิ้นหรือราคา ต้องไม่ติดลบหรือเท่ากับศูนย์</div></div>
     <div class="q"><p>6) เมธอด <code>subtotal()</code> และ <code>total()</code> ของ Order แตกต่างกันอย่างไร <span class="pts">1 คะแนน</span></p>
-        <div class="line"></div></div>
+        <div class="line">subtotal() = ราคารวมก่อนลด / total() = ราคาสุทธิหลังหักส่วนลด</div></div>
 
     <h2>ส่วนที่ 2: วิเคราะห์โค้ด (10 คะแนน)</h2>
 <pre class="code">
@@ -373,13 +373,13 @@ order = Order(
 print(f"ยอดสุทธิร้านสวัสดิการนักศึกษา: {order.total():.2f} บาท")
 </pre>
     <div class="q"><p>1) โค้ดบรรทัดใดแสดงให้เห็นว่า Order “ไม่รู้รายละเอียด” ของนโยบายส่วนลด จงอธิบาย <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">บรรทัด return round(sub - self._discount_policy.discount(sub), 2) เพราะ Order แค่เรียกใช้เมธอด .discount(sub) จาก DiscountPolicy โดยไม่รู้ว่าข้างในคำนวณส่วนลดอย่างไร</div><div class="line"></div></div>
     <div class="q"><p>2) จงคำนวณยอดสุทธิของคำสั่งซื้อในโค้ด (ข้าวผัด 2 × 60, น้ำดื่ม 2 × 10, ส่วนลด 10%) พร้อมแสดงวิธีทำ <span class="pts">3 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">ราคารวม (subtotal): $(2 \times 60) + (2 \times 10) = 120 + 20 = 140$ บาท</div><div class="line">ส่วนลด ($10\%$): $140 \times \frac{10}{100} = 14$ บาท</div><div class="line">ยอดสุทธิ (total): $140 - 14 = 126.00$ บาท</div></div>
     <div class="q"><p>3) การสร้าง <code>OrderItem('', 1, 50)</code> และ <code>OrderItem('ปากกา', 0, 20)</code> จะเกิดอะไรขึ้นแต่ละกรณี เพราะเหตุใด <span class="pts">3 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">OrderItem("", 1, 50): เกิด ValueError("Item name cannot be empty.") เพราะชื่อเป็นช่องว่าง</div><div class="line">OrderItem('ปากกา', 0, 20): เกิด ValueError("Invalid order item.") เพราะจำนวนเท่ากับ $0$</div></div>
     <div class="q"><p>4) เหตุใดการตรวจสอบค่าใน frozen dataclass จึงอยู่ใน <code>__post_init__</code> แทน <code>__init__</code> <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">เพราะ dataclass จะสร้าง __init__ ให้แบบอัตโนมัติ การใช้ __post_init__ จึงช่วยให้เราแทรกโค้ดตรวจสอบเงื่อนไขได้ทันทีหลังจากที่ถูกรับค่าเข้ามา</div><div class="line"></div></div>
 
     <h2>ส่วนที่ 3: เติมโค้ดในช่องว่าง (12 คะแนน)</h2>
 <pre class="code">
@@ -419,9 +419,9 @@ class Order:
     <table>
         <thead><tr><th>ช่องที่</th><th>คำตอบ</th><th>ช่องที่</th><th>คำตอบ</th></tr></thead>
         <tbody>
-            <tr><td>(1)</td><td class="fill"></td><td>(4)</td><td class="fill"></td></tr>
-            <tr><td>(2)</td><td class="fill"></td><td>(5)</td><td class="fill"></td></tr>
-            <tr><td>(3)</td><td class="fill"></td><td>(6)</td><td class="fill"></td></tr>
+            <tr><td>(1)</td><td class="fill">frozen=True</td><td>(4)</td><td class="fill">ABC</td></tr>
+            <tr><td>(2)</td><td class="fill">__post_init__</td><td>(5)</td><td class="fill">100</td></tr>
+            <tr><td>(3)</td><td class="fill">*</td><td>(6)</td><td class="fill">discount</td></tr>
         </tbody>
     </table>
 
@@ -429,35 +429,35 @@ class Order:
     <table>
         <thead><tr><th style="width:42%;">Test Case</th><th>ผลลัพธ์ที่คาดหวัง</th><th>ผลลัพธ์จริง</th><th style="width:10%;">ผ่าน?</th></tr></thead>
         <tbody>
-            <tr><td>OrderItem('ข้าวผัด', 2, 60).total()</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-            <tr><td>OrderItem('ปากกา', 0, 20)</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-            <tr><td>PercentageDiscount(150)</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-            <tr><td>Order [ข้าวผัด 2×60, น้ำดื่ม 2×10] + PercentageDiscount(10): เรียก subtotal() และ total()</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-            <tr><td>Order เดิมแต่เปลี่ยนเป็น PercentageDiscount(0)</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-            <tr><td>Order([], PercentageDiscount(10)) แล้ว total()</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+            <tr><td>OrderItem('ข้าวผัด', 2, 60).total()</td><td class="fill">120.0</td><td class="fill">120.0</td><td class="fill">ผ่าน</td></tr>
+            <tr><td>OrderItem('ปากกา', 0, 20)</td><td class="fill">เกิด ValueError</td><td class="fill">เกิด ValueError</td><td class="fill">ผ่าน</td></tr>
+            <tr><td>PercentageDiscount(150)</td><td class="fill">เกิด ValueError</td><td class="fill">เกิด ValueError</td><td class="fill">ผ่าน</td></tr>
+            <tr><td>Order [ข้าวผัด 2×60, น้ำดื่ม 2×10] + PercentageDiscount(10): เรียก subtotal() และ total()</td><td class="fill">subtotal=140.0, total=126.0</td><td class="fill">subtotal=140.0, total=126.0</td><td class="fill">ผ่าน</td></tr>
+            <tr><td>Order เดิมแต่เปลี่ยนเป็น PercentageDiscount(0)</td><td class="fill">subtotal=140.0, total=140.0</td><td class="fill">subtotal=140.0, total=140.0</td><td class="fill">ผ่าน</td></tr>
+            <tr><td>Order([], PercentageDiscount(10)) แล้ว total()</td><td class="fill">0.0</td><td class="fill">0.0</td><td class="fill">ผ่าน</td></tr>
         </tbody>
     </table>
 
     <h2>ส่วนที่ 5: สะท้อนคิดเชิงออกแบบ OOAD (6 คะแนน)</h2>
     <div class="q"><p>1) การใช้ composition แทน inheritance ในการประกอบ Order จาก OrderItem มีข้อดีอย่างไร จงยกตัวอย่างสถานการณ์ที่ inheritance จะทำให้การออกแบบแย่ลง <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">ข้อดี: ยืดหยุ่น ย้าย/เพิ่มรายการได้อิสระ / ถ้าใช้ Inheritance: Order จะกลายเป็น OrderItem ทำให้สั่งซื้อสินค้าได้แค่ชิ้นเดียว</div><div class="line"></div></div>
     <div class="q"><p>2) ระบบนี้สอดคล้องกับ OCP อย่างไร หากร้านสวัสดิการเพิ่มโปรโมชัน “ซื้อครบ 300 บาท ลดเพิ่ม 20 บาท” นักศึกษาจะออกแบบคลาสใหม่อย่างไร <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">สอดคล้อง OCP: เพิ่มโปรโมชันใหม่ได้โดยไม่แก้โค้ดเดิม / คลาสใหม่: สร้าง ThresholdDiscount(DiscountPolicy) เช็คถ้าราคายอดรวม $\ge 300$ ลด $20$</div><div class="line"></div></div>
     <div class="q"><p>3) เหตุใดการให้ OrderItem รับผิดชอบเมธอด total() จึงถูกต้องตามหลัก Information Expert <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">เพราะ OrderItem เก็บข้อมูล quantity และ unit_price ไว้เอง จึงควรเป็นคนคิดราคารวมของตัวเอง</div><div class="line"></div></div>
 
     <!-- Facilitator: Future -->
     <h2><span class="tag3f">Future</span> นำสิ่งค้นพบไปสู่อนาคต</h2>
     <div class="q"><p>1) ในโปรเจกต์ Python ถัดไปของคุณ ส่วนใดคือ “สูตรส่วนลดคนใหม่” (นโยบายที่เปลี่ยนบ่อย) และส่วนใดคือ “รายการสั่งซื้อคนใหม่” (ข้อมูลที่ห้ามพัง) คุณจะออกแบบแต่ละส่วนอย่างไร</p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">สูตรส่วนลด: ออกแบบเป็น Strategy Class แยกต่างหาก เพื่อเปลี่ยน/เพิ่มได้ง่าย</div><div class="line">รายการสั่งซื้อ: ออกแบบเป็น @dataclass(frozen=True) เพื่อห้ามแก้ไขข้อมูลหลังสร้าง</div></div>
     <div class="q"><p>2) เขียน commitments สั้น ๆ 2 ข้อ เกี่ยวกับนิสัย “แยกของที่เปลี่ยนบ่อย ออกจากของที่ไม่ควรเปลี่ยน” ที่คุณจะนำไปใช้จริง</p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">1. จะไม่ Hardcode เงื่อนไขธุรกิจที่เปลี่ยนบ่อยไว้ในคลาสหลัก</div><div class="line">2. จะทำให้ข้อมูลสำคัญเป็น Immutable และส่งตัวแปรภายนอกเข้ามาใช้งานแทน (Dependency Injection)</div></div>
 
     <!-- Coach: Reflect -->
     <div class="coach">
         <strong>🪞 มุมสะท้อนคิดของโค้ช:</strong>
         <div class="q"><p>ชมความพยายามของตัวเอง 1 เรื่อง แล้วบันทึก “คำถามที่ยังค้างอยู่ในหัวคุณ” เกี่ยวกับ composition, strategy หรือการปกป้องข้อมูลคำสั่งซื้อ</p>
-            <div class="line"></div><div class="line"></div></div>
+            <div class="line">พยายามจนเข้าใจหลักการแยกส่วนโค้ดเพื่อให้อ่านและดูแลรักษาง่ายขึ้น</div><div class="line"></div></div>
     </div>
 
     <h2>เกณฑ์การให้คะแนน</h2>

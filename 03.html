@@ -154,9 +154,9 @@
     </p>
 
     <div class="meta">
-        <div>ชื่อ-นามสกุล: </div>
-        <div>รหัสนักศึกษา: </div>
-        <div>ชั้นปี/ห้อง: </div>
+        <div>ชื่อ-นามสกุล: นายจิรเมธ วงษ์กัณหา</div>
+        <div>รหัสนักศึกษา: 674259004</div>
+        <div>ชั้นปี/ห้อง: 67/50</div>
         <div>คะแนน: /50</div>
     </div>
 
@@ -178,9 +178,9 @@
         </p>
     </div>
     <div class="q"><p>1) คุณรู้สึกอย่างไรกับ “ความเงียบ” ของโค้ดที่ข้ามรูปทรงใหม่ไปโดยไม่บอกใคร และน่ากลัวกว่าการพังเสียงดังอย่างไร</p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">รู้สึกว่าน่ากลัวและอันตราย</div><div class="line">เพราะถ้าโค้ดพังเสียงดัง(ขึ้น Error แดง) เราจะรู้ทันทีว่ามีจุดผิดและแก้ได้ก่อนส่งงาน</div></div>
     <div class="q"><p>2) หากชมรมเพิ่มรูปทรงใหม่ทุกเดือน ใครจะต้องเหนื่อยที่สุด — คนออกแบบโค้ด หรือคนตามแก้โค้ด</p>
-        <div class="line"></div></div>
+        <div class="line">คนตามแก้โค้ด เหนื่อยที่สุด</div></div>
 
     <!-- Mentor: Storytelling + Decoding Success -->
     <h2> เรื่องเล่าจากพี่เลี้ยง: “isinstance 27 แห่ง”</h2>
@@ -239,11 +239,11 @@ def total_area(shapes) -> float:
     </div>
 
     <div class="q"><p>1) หากเพิ่ม Triangle เข้าในระบบ ผลลัพธ์จะเป็นอย่างไร และเหตุใดความผิดพลาดแบบนี้จึงถูกค้นพบยาก</p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">พื้นที่ของ Triangle จะถูกข้ามไป ไม่ถูกนำมาบวกใน total ทำให้ได้พื้นที่รวมน้อยกว่าความเป็นจริง</div><div class="line">เพราะโปรแกรมไม่แจ้ง Error แต่รันผ่านเงียบๆ</div></div>
     <div class="q"><p>2) คุณจะออกแบบอย่างไรให้ “การลืมรูปทรงใหม่” เป็นไปไม่ได้เลย (ทำให้ระบบส่งเสียงเมื่อมีสิ่งที่ไม่รู้จัก)</p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">ใส่เงื่อนไข else ไว้ท้ายสุดเพื่อสั่ง raise ValueError("Unknown shape type") หรือ TypeError ทันทีที่เจอรูปทรงที่ไม่อยู่ในเงื่อนไข</div><div class="line"></div></div>
     <div class="q"><p>3) ลองให้ AI เสนอวิธีกำจัด if-isinstance ในโค้ดนี้มา 3 วิธี แล้วถกกับเพื่อน: วิธีใดน่าเชื่อถือที่สุด และคำตอบของ AI เชื่อถือได้มากน้อยเพียงใด (ฟังเพื่อนให้จบก่อนสรุปนะ)</p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">1. Polymorphism / Duck Typing: เรียก shape.area() ใน total_area ได้เลยโดยไม่ต้องเช็กชนิดคลาส</div><div class="line">2. Abstract Base Class (ABC):สร้างคลาสแม่ Shape พร้อม @abstractmethod บังคับให้คลาสลูกต้องมี area() (วิธีที่น่าเชื่อถือ)</div><div class="line">3. Dictionary Dispatch / Mapping: ใช้ Dictionary จับคู่ชนิดคลาสกับฟังก์ชันคำนวณพื้นที่</div></div>
 
     <!-- Teacher: Knowledge Box (5%) -->
     <div class="knowledge">
@@ -295,17 +295,17 @@ classDiagram
 
     <h2>ส่วนที่ 1: อ่านแผนภาพแล้วตอบคำถาม (10 คะแนน)</h2>
     <div class="q"><p>1) «ABC» ที่กำกับคลาส Shape หมายถึงอะไรใน Python และ <code>@abstractmethod</code> มีบทบาทอย่างไร <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">«ABC» คือคลาสแม่แบบที่ใช้กำหนดโครงสร้างมาตรฐาน แต่สร้างวัตถุตรงๆ ไม่ได้</div><div class="line">ส่วน @abstractmethod คือตัวบังคับให้คลาสลูกต้องเขียนโค้ด area() ของตัวเองเสมอ</div></div>
     <div class="q"><p>2) ลูกศร “implements” จาก Circle และ Rectangle ชี้ไปยัง Shape หมายถึงอะไรในเชิงโค้ด Python <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">หมายถึง Circle และ Rectangle สืบทอดมาจาก Shape (class Circle(Shape):) และนำเมธอด area() มาเขียนการทำงานจริงตามรูปทรงของตัวเอง</div><div class="line"></div></div>
     <div class="q"><p>3) เหตุใดโค้ดหลักจึงไม่ต้องใช้ if หรือ isinstance ตรวจชนิดของคลาสก่อนเรียก area() <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">เพราะเป็น Polymorphism ทุกคลาสลูกมีเมธอด area() เหมือนกัน จึงสั่งเรียก .area() ได้เลยโดยให้แต่ละตัวคำนวณพื้นที่ของตัวเองอัตโนมัติ</div><div class="line"></div></div>
     <div class="q"><p>4) การเก็บข้อมูลเป็น <code>_radius</code>, <code>_width</code>, <code>_height</code> พร้อมตรวจสอบค่าใน <code>__init__</code> มีประโยชน์อย่างไร <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">การใส่ _ นำหน้าช่วยซ่อนตัวแปรไม่ให้ภายนอกแอบแก้ ส่วนการตรวจค่าใน __init__ ช่วยป้องกันข้อมูลผิดพลาด (เช่น ค่าติดลบ) ตั้งแต่ตอนสร้างวัตถุ</div><div class="line"></div></div>
     <div class="q"><p>5) หากต้องการเพิ่มรูปทรง Triangle ในอนาคต โค้ดส่วนใดต้องแก้ไขบ้าง (OCP) <span class="pts">1 คะแนน</span></p>
-        <div class="line"></div></div>
+        <div class="line">ไม่ต้องแก้โค้ดเดิมเลย แค่สร้างคลาสใหม่ class Triangle(Shape): เพิ่มเข้ามา แล้วเขียนเมธอด area() ของสามเหลี่ยมก็ใช้งานได้ทันที</div></div>
     <div class="q"><p>6) หากสร้างคลาสที่สืบทอด Shape แต่ไม่ implement เมธอด area() จะเกิดอะไรขึ้นเมื่อพยายามสร้างวัตถุ <span class="pts">1 คะแนน</span></p>
-        <div class="line"></div></div>
+        <div class="line">จะติดข้อผิดพลาด TypeError และโปรแกรมจะไม่ยอมให้สร้างวัตถุขึ้นมาใช้งาน</div></div>
 
     <h2>ส่วนที่ 2: วิเคราะห์โค้ด (10 คะแนน)</h2>
 <pre class="code">
@@ -344,13 +344,13 @@ total_area = sum(shape.area() for shape in promotion_media)
 print(f"พื้นที่สื่อประชาสัมพันธ์รวม: {total_area:.2f} ตารางเมตร")
 </pre>
     <div class="q"><p>1) บรรทัดใดในโค้ดหลักที่แสดง Polymorphism จงอธิบายการทำงาน <span class="pts">3 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">บรรทัด total_area = sum(shape.area() for shape in promotion_media) โค้ดวนลูปเรียก .area() จากวัตถุแต่ละตัวในลิสต์ได้ทันที โดยไม่ต้องเช็กว่าเป็น Circle หรือ Rectangle ซึ่งวัตถุจะคำนวณพื้นที่ตามสูตรของตัวเองอัตโนมัติ</div><div class="line"></div></div>
     <div class="q"><p>2) จงคำนวณพื้นที่ของ Circle รัศมี 0.10 และ Rectangle ขนาด 1.20 × 0.80 แล้วหาพื้นที่รวม (แสดงวิธีทำ) <span class="pts">3 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">พื้นที่วงกลม (Circle(0.10)): $\pi \times r^2 = \pi \times (0.10)^2 \approx 3.14159\times0.01\approx 0.0314$ ตารางเมตร</div><div class="line">พื้นที่สี่เหลี่ยม (Rectangle(1.20, 0.80)): $\text{width} \times \text{height} = 1.20 \times 0.80 = 0.96$ ตารางเมตร</div><div class="line">พื้นที่รวม (total_area): $0.0314 + 0.96 = 0.9914$ ตารางเมตร</div></div>
     <div class="q"><p>3) การเรียก <code>Circle(-5)</code> จะเกิดอะไรขึ้น และเหตุใดจึงต้องตรวจสอบค่าใน <code>__init__</code> <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">จะเกิดข้อผิดพลาด ValueError("Radius cannot be negative.") และโปรแกรมจะหยุดทำงาน</div><div class="line">เหตุผล: เพื่อป้องกันไม่ให้สร้างวัตถุด้วยข้อมูลที่ไม่สมเหตุสมผลทางกายภาพ (รัศมีติดลบ) ช่วยหยุดข้อผิดพลาดตั้งแต่ต้นทางก่อนนำไปคำนวณ</div></div>
     <div class="q"><p>4) หาก Circle ไม่สืบทอด Shape แต่ยังมีเมธอด area() อยู่ โค้ดหลักจะยังทำงานได้หรือไม่ เพราะแนวคิดใดของ Python <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">ทำงานได้ปกติ แนวคิด: Duck Typing ("ถ้ามันเดินเหมือนเป็ดและร้องเหมือนเป็ด มันก็คือเป็ด") Python สนใจแค่ว่าวัตถุมีเมธอด area() ให้เรียกใช้หรือไม่ โดยไม่สนว่าจะสืบทอดมาจากคลาสแม่ใด</div><div class="line"></div></div>
 
     <h2>ส่วนที่ 3: เติมโค้ดในช่องว่าง (12 คะแนน)</h2>
 <pre class="code">
@@ -385,9 +385,9 @@ total_area = (6)________(shape.area() for shape in promotion_media)
     <table>
         <thead><tr><th>ช่องที่</th><th>คำตอบ</th><th>ช่องที่</th><th>คำตอบ</th></tr></thead>
         <tbody>
-            <tr><td>(1)</td><td class="fill"></td><td>(4)</td><td class="fill"></td></tr>
-            <tr><td>(2)</td><td class="fill"></td><td>(5)</td><td class="fill"></td></tr>
-            <tr><td>(3)</td><td class="fill"></td><td>(6)</td><td class="fill"></td></tr>
+            <tr><td>(1)</td><td class="fill">abstractmethod</td><td>(4)</td><td class="fill">pi</td></tr>
+            <tr><td>(2)</td><td class="fill">abstractmethod</td><td>(5)</td><td class="fill">*</td></tr>
+            <tr><td>(3)</td><td class="fill">Shape</td><td>(6)</td><td class="fill">sum</td></tr>
         </tbody>
     </table>
 
@@ -395,35 +395,35 @@ total_area = (6)________(shape.area() for shape in promotion_media)
     <table>
         <thead><tr><th style="width:42%;">Test Case</th><th>ผลลัพธ์ที่คาดหวัง</th><th>ผลลัพธ์จริง</th><th style="width:10%;">ผ่าน?</th></tr></thead>
         <tbody>
-            <tr><td>Circle(2).area()</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-            <tr><td>Rectangle(3, 4).area()</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-            <tr><td>Circle(-5)</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-            <tr><td>Rectangle(3, -4)</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-            <tr><td>ผลรวม [Circle(0.10), Rectangle(1.20, 0.80)]</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-            <tr><td>class Triangle(Shape) โดยไม่ implement area() แล้วสร้างวัตถุ</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+            <tr><td>Circle(2).area()</td><td class="fill">12.566370614359172</td><td class="fill">12.566370614359172</td><td class="fill">ผ่าน</td></tr>
+            <tr><td>Rectangle(3, 4).area()</td><td class="fill">12.0</td><td class="fill">12.0</td><td class="fill">ผ่าน</td></tr>
+            <tr><td>Circle(-5)</td><td class="fill">เกิด ValueError("Radius cannot be negative.")</td><td class="fill"> ValueError("Radius cannot be negative.")</td><td class="fill">ผ่าน</td></tr>
+            <tr><td>Rectangle(3, -4)</td><td class="fill">เกิด ValueError("Width and height cannot be negative.")</td><td class="fill">ValueError("Width and height cannot be negative.")</td><td class="fill">ผ่าน</td></tr>
+            <tr><td>ผลรวม [Circle(0.10), Rectangle(1.20, 0.80)]</td><td class="fill">พื้นที่สื่อประชาสัมพันธ์รวม: 0.99 ตารางเมตร</td><td class="fill">พื้นที่สื่อประชาสัมพันธ์รวม: 0.99 ตารางเมตร</td><td class="fill">ผ่าน</td></tr>
+            <tr><td>class Triangle(Shape) โดยไม่ implement area() แล้วสร้างวัตถุ</td><td class="fill">เกิด TypeError (ไม่สามารถสร้างวัตถุจาก abstract class ได้)</td><td class="fill">TypeError: Can't instantiate abstract class Triangle without an implementation for abstract method 'area'</td><td class="fill">ผ่าน</td></tr>
         </tbody>
     </table>
 
     <h2>ส่วนที่ 5: สะท้อนคิดเชิงออกแบบ OOAD (6 คะแนน)</h2>
     <div class="q"><p>1) ระบบนี้สอดคล้องกับ Open/Closed Principle อย่างไร หากเพิ่ม Triangle โค้ดหลักต้องแก้ไขหรือไม่ <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">ไม่ต้องแก้โค้ดหลัก เพราะระบบเปิดให้ขยายคลาสใหม่ได้โดยไม่กระทบของเดิม (Open for extension, Closed for modification) เพียงสร้าง class Triangle(Shape): แล้ว implement area() เพิ่มก็ใช้ได้ทันที</div><div class="line"></div></div>
     <div class="q"><p>2) Circle และ Rectangle สอดคล้องกับ Liskov Substitution Principle อย่างไร <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">ทั้ง Circle และ Rectangle สามารถนำไปใช้แทนคลาสแม่ Shape ในโค้ดหลักได้ทันทีโดยไม่เกิด Error เพราะทั้งคู่มีเมธอด area() ที่คืนค่าชนิดเดียวกันตามที่คลาสแม่กำหนดไว้</div><div class="line"></div></div>
     <div class="q"><p>3) เทียบ interface ของ PHP กับ ABC ของ Python ว่ามีจุดเหมือน/ต่างกันอย่างไร <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">จุดเหมือน: บังคับให้คลาสลูกต้องมีเมธอดตามที่กำหนดไว้เหมือนกัน</div><div class="line">จุดต่าง: interface (PHP) ใส่โค้ดทำงานจริงไม่ได้เลย แต่ ABC (Python) สามารถเขียนเมธอดปกติที่มีโค้ดทำงานจริงปะปนอยู่ได้</div></div>
 
     <!-- Facilitator: Future -->
     <h2><span class="tag3f">Future</span> นำสิ่งค้นพบไปสู่อนาคต</h2>
     <div class="q"><p>1) ในโปรเจกต์ Python ถัดไปของคุณ จุดใดคือ “if-isinstance คนใหม่” ที่มีแนวโน้มจะงอกทุกเดือน และคุณจะออกแบบให้วัตถุ “ตอบเอง” อย่างไร</p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">จุดเช็กประเภทเพื่อเลือกวิธีประมวลผล (เช่น คำนวณส่วนลดตามประเภทสมาชิก) แก้โดยใช้ Polymorphism ให้คลาสลูกมีเมธอดของตัวเอง แล้วเรียกใช้งานได้ทันทีโดยไม่ใช้ if</div><div class="line"></div></div>
     <div class="q"><p>2) เขียน commitments สั้น ๆ 2 ข้อ เกี่ยวกับวิธีออกแบบระบบให้ “เพิ่มของใหม่ได้โดยไม่แตะของเดิม”</p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">1. ใช้ ABC กำหนดโครงสร้างมาตรฐานของทุกคลาสลูก</div><div class="line">2. ยึดหลัก OCP โดยเพิ่มคลาสใหม่แทนการแก้โค้ดเดิม</div></div>
 
     <!-- Coach: Reflect -->
     <div class="coach">
         <strong>🪞 มุมสะท้อนคิดของโค้ช:</strong>
         <div class="q"><p>ชมความพยายามของตัวเอง 1 เรื่อง แล้วบันทึก “คำถามที่ยังค้างอยู่ในหัวคุณ” เกี่ยวกับ polymorphism หรือการออกแบบ ABC</p>
-            <div class="line"></div><div class="line"></div></div>
+            <div class="line">ภูมิใจที่เข้าใจเรื่อง OOP และ OCP จนมองเห็นวิธีเขียนโค้ดที่ดีขึ้น</div><div class="line"></div></div>
     </div>
 
     <h2>เกณฑ์การให้คะแนน</h2>

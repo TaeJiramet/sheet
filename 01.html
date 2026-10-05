@@ -368,34 +368,34 @@ class Product:
         <thead><tr><th style="width:40%;">Test Case</th><th>ผลลัพธ์ที่คาดหวัง</th><th>ผลลัพธ์จริง</th><th style="width:10%;">ผ่าน?</th></tr></thead>
         <tbody>
             <tr><td>p = Product(1, 'สมุดโน้ต', 45.00) แล้ว p.display_price()</td><td class="fill">'สมุดโน้ต (#1) ราคา: 45.00 บาท'</td><td class="fill">'สมุดโน้ต (#1) ราคา: 45.00 บาท'</td><td class="fill">ผ่าน</td></tr>
-            <tr><td>p.apply_discount(10) แล้วดูค่า p.price</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-            <tr><td>p.apply_discount(150)</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-            <tr><td>p.apply_discount(-5)</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-            <tr><td>Product(2, 'ปากกา', -10)</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-            <tr><td>p.price = 999 (ภายนอกคลาส)</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+            <tr><td>p.apply_discount(10) แล้วดูค่า p.price</td><td class="fill">40.5</td><td class="fill">40.5</td><td class="fill">ผ่าน</td></tr>
+            <tr><td>p.apply_discount(150)</td><td class="fill">ValueError: Discount must be between 0 and 100.</td><td class="fill">ValueError: Discount must be between 0 and 100.</td><td class="fill">ผ่าน</td></tr>
+            <tr><td>p.apply_discount(-5)</td><td class="fill">ValueError: Discount must be between 0 and 100.</td><td class="fill">ValueError: Discount must be between 0 and 100.</td><td class="fill">ผ่าน</td></tr>
+            <tr><td>Product(2, 'ปากกา', -10)</td><td class="fill">ValueError: Price cannot be negative.</td><td class="fill">ValueError: Price cannot be negative.</td><td class="fill">ผ่าน</td></tr>
+            <tr><td>p.price = 999 (ภายนอกคลาส)</td><td class="fill">AttributeError: can't set attribute 'price'</td><td class="fill">AttributeError: can't set attribute 'price'</td><td class="fill">ผ่าน</td></tr>
         </tbody>
     </table>
 
     <h2>ส่วนที่ 5: สะท้อนคิดเชิงออกแบบ OOAD (6 คะแนน)</h2>
     <div class="q"><p>1) คลาส Product แสดงถึง Single Responsibility Principle อย่างไร <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">คลาส Product ทำหน้าที่จัดการข้อมูลและกฎเกณฑ์ที่เกี่ยวข้องกับตัวสินค้าโดยเฉพาะ (เช่น การจัดเก็บข้อมูล การตรวจสอบความถูกต้องของราคา และการคำนวณส่วนลด) โดยไม่นำความรับผิดชอบส่วนอื่นที่ไม่เกี่ยวข้อง เช่น การเชื่อมต่อฐานข้อมูล</div><div class="line"></div></div>
     <div class="q"><p>2) Information Hiding ปรากฏอยู่ในจุดใดของคลาสนี้บ้าง จงยกตัวอย่างอย่างน้อย 2 จุด <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">1. การซ่อน Attributes (_id, _name, _price): ใส่ _ นำหน้าเพื่อป้องกันไม่ให้ภายนอกเข้าถึงหรือแก้ไขตัวแปรโดยตรง</div><div class="line">2. การซ่อน Helper Method (_validate_price()): ปิดบังรายละเอียดกลไกการเช็กราคาและปัดเศษไว้ภายในคลาส</div></div>
     <div class="q"><p>3) เทียบกับ PHP 8.4: กลไกใดของ PHP ที่เทียบเท่ากับ <code>@property</code> แบบไม่มี setter และเทียบเท่ากับ <code>readonly</code> <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">1. เทียบเท่า @property (ไม่มี setter): Property Hooks (ระบุเฉพาะ get) หรือ Asymmetric Visibility (public private(set))</div><div class="line">2. เทียบเท่า readonly: ใช้ readonly Property (กำหนดค่าได้แค่ใน __construct แล้วจะถูกล็อกให้อ่านได้อย่างเดียว)</div></div>
 
     <!-- Facilitator: Future -->
     <h2><span class="tag3f">Future</span> นำสิ่งค้นพบไปสู่อนาคต</h2>
     <div class="q"><p>1) ในโปรเจกต์ Python ถัดไปของคุณ ข้อมูลใดคือ “price คนใหม่” (ห้ามพังเด็ดขาด) และคุณจะออกแบบให้มัน “พลาดไม่ได้” อย่างไร</p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">ข้อมูลสำคัญ เช่น ยอดเงินคงเหลือ หรือเลขบัญชีธนาคาร โดยจะออกแบบเป็น Read-only property (@property แบบไม่มี setter) และใช้ Validation Method ตรวจสอบความถูกต้องทุกครั้งเพื่อป้องกันการแก้ไขผิดพลาดจากภายนอก</div><div class="line"></div></div>
     <div class="q"><p>2) เขียน commitments สั้น ๆ 2 ข้อ ที่จะเปลี่ยนวิธีเขียนโค้ดของคุณหลังจบใบงานนี้</p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">จะใช้ Encapsulation และ @property ควบคุมการเข้าถึงข้อมูลสำคัญเสมอ</div><div class="line">จะใส่ Validation Logic ไว้ภายในคลาสเพื่อตรวจสอบความถูกต้องของข้อมูลก่อนใช้งานเสมอ</div></div>
 
     <!-- Coach: Reflect -->
     <div class="coach">
         <strong>🪞 มุมสะท้อนคิดของโค้ช:</strong>
         <div class="q"><p>ก่อนส่งใบงาน ชมความพยายามของตัวเอง 1 เรื่อง แล้วบันทึกว่า “คำถามใดที่ยังค้างอยู่ในหัวคุณ”</p>
-            <div class="line"></div><div class="line"></div></div>
+            <div class="line">ศึกษาและเข้าใจหลักการ OOP เพิ่มขึ้นไม่มากก็น้อย</div><div class="line"></div></div>
     </div>
 
     <h2>เกณฑ์การให้คะแนน</h2>

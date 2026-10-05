@@ -154,9 +154,9 @@
     </p>
 
     <div class="meta">
-        <div>ชื่อ-นามสกุล: </div>
-        <div>รหัสนักศึกษา: </div>
-        <div>ชั้นปี/ห้อง: </div>
+        <div>ชื่อ-นามสกุล: จิรเมธ วงษ์กัณหา</div>
+        <div>รหัสนักศึกษา: 674259004</div>
+        <div>ชั้นปี/ห้อง: 67/50</div>
         <div>คะแนน: /50</div>
     </div>
 
@@ -179,9 +179,9 @@
         </p>
     </div>
     <div class="q"><p>1) คุณรู้สึกอย่างไรกับเรื่องนี้ และระหว่าง “ระบบที่ส่งผิด” กับ “ระบบที่เงียบแล้วข้ามไปเลย” แบบใดน่ากลัวกว่ากัน เพราะเหตุใด</p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">รู้สึกกังวลกับความยืดหยุ่นของระบบ / “ระบบที่เงียบแล้วข้ามไปเลย” น่ากลัวกว่า เพราะผู้ใช้จะไม่รู้ตัวเลยว่ามีข้อมูลตกหลุมอากาศ แก้ไขปัญหาไม่ทันการณ์</div><div class="line"></div></div>
     <div class="q"><p>2) หากทุกภาคเรียนมหาวิทยาลัยเพิ่มช่องทางสื่อสารใหม่ ใครจะต้องเหนื่อยที่สุด — คนออกแบบโค้ด หรือคนตามแก้โค้ด</p>
-        <div class="line"></div></div>
+        <div class="line">คนตามแก้โค้ด เหนื่อยที่สุด เพราะต้องมานั่งรื้อโค้ดผูกติด (if-elif) เดิมๆ ซ้ำซาก และเสี่ยงทำระบบเก่าพัง ต่างจากคนวางโครงสร้างไว้ดีแต่แรกที่จะแค่อย่างเดียวคือเขียนคลาสใหม่เพิ่ม</div></div>
 
     <!-- Mentor: Storytelling + Decoding Success -->
     <h2> เรื่องเล่าจากพี่เลี้ยง: “วันที่เพิ่ม Line แล้ว SMS พังทั้งระบบ”</h2>
@@ -227,11 +227,11 @@ notifier.notify(LineChannel(), 'student@example.ac.th', 'ห้องสอบ�
     </div>
 
     <div class="q"><p>1) เหตุใดการ “ข้ามเงียบ ๆ” จึงอันตรายกว่าการพังเสียงดัง และใครคือคนที่รับผลโดยไม่รู้ว่าระบบพลาด</p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">อันตรายกว่า: เพราะระบบไม่แจ้งเตือน Error ออกมา ทำให้คิดว่าทำงานสำเร็จแล้ว ทั้งที่ข้อมูลส่งไม่ถึงจริง / คนรับผล: นักศึกษาที่ไปผิดห้องสอบ</div><div class="line"></div></div>
     <div class="q"><p>2) คุณจะออกแบบอย่างไรให้ “การลืมช่องทางใหม่เป็นไปไม่ได้เลย” (ระบบต้องส่งเสียงเมื่อเจอสิ่งที่ไม่รู้จัก หรือบังคับให้รองรับตั้งแต่แรก)</p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">ใช้ Polymorphism / Strategy Pattern โดยสร้าง Abstract Base Class บังคับให้ทุกช่องทางต้องมีเมธอด send()</div><div class="line"> ของตัวเอง หรือใส่ else: raise ValueError(...) ไว้แจ้งเตือนเมื่อเจอช่องทางที่ไม่รู้จัก</div></div>
     <div class="q"><p>3) ลองให้ AI เสนอวิธีกำจัด if-isinstance ในโค้ดนี้มา 3 วิธี แล้วถกกับเพื่อน: วิธีใดน่าเชื่อถือที่สุด และคำตอบของ AI เชื่อถือได้มากน้อยเพียงใด (ฟังเพื่อนให้จบก่อนสรุปนะ)</p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">3 วิธี: Strategy Pattern (ให้ channel ส่งเอง), Dictionary Dispatch, Abstract Base Class (ABC) / น่าเชื่อถือสุด: Strategy Pattern / เชื่อถือได้: สูงมาก เพราะตรงตามหลักการออกแบบ OOAD</div><div class="line"></div></div>
 
     <!-- Teacher: Knowledge Box (5%) -->
     <div class="knowledge">
@@ -292,17 +292,17 @@ classDiagram
 
     <h2>ส่วนที่ 1: อ่านแผนภาพแล้วตอบคำถาม (10 คะแนน)</h2>
     <div class="q"><p>1) «ABC» NotificationChannel ที่มีเมธอด <code>+send(recipient, message) : None</code> ทำหน้าที่อะไรในระบบ <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">ทำหน้าที่เป็น Abstract Class (Interface) กำหนดมาตรฐานให้ช่องทางส่งข้อความทุกคลาสต้องมีเมธอด send()</div><div class="line"></div></div>
     <div class="q"><p>2) เหตุใด EmailChannel และ SmsChannel จึงเสียบเข้ากับ Notifier เดียวกันได้ สอดคล้องกับแนวคิดใด <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">เพราะทั้งคู่สืบทอดมาจาก NotificationChannel เดียวกัน สอดคล้องกับแนวคิด Polymorphism และ DIP (Dependency Inversion Principle)</div><div class="line"></div></div>
     <div class="q"><p>3) ลูกศร “sends” จาก Notifier ไปยัง NotificationChannel หมายถึงอะไร และเหตุใด Notifier จึงเก็บ channels เป็น <code>list[NotificationChannel]</code> <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">ความหมาย: Notifier เรียกใช้งานเมธอด send() ผ่าน Interface / สาเหตุที่เก็บเป็น list: เพื่อให้ส่งข้อความได้หลายช่องทางพร้อมกันในครั้งเดียว</div><div class="line"></div></div>
     <div class="q"><p>4) ลูกศร “raises” ชี้ไปยัง ValueError หมายถึงการตรวจสอบใด และเหตุใดจึงใช้ <code>message.strip()</code> ในการตรวจสอบ <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">การตรวจสอบ: ตรวจสอบว่าข้อความว่างเปล่าหรือไม่ / ใช้ strip(): เพื่อตัดช่องว่างหน้า-หลัง ป้องกันการส่งข้อความที่มีแต่เว้นวรรค</div><div class="line"></div></div>
     <div class="q"><p>5) เหตุใด Notifier จึงห้ามตรวจสอบชนิดของ Channel ด้วย isinstance <span class="pts">1 คะแนน</span></p>
-        <div class="line"></div></div>
+        <div class="line">ป้องกัน Coupling และปฏิบัติตามหลัก Polymorphism เพื่อให้ขยายช่องทางใหม่ได้โดยไม่ต้องแก้โค้ดเดิม</div></div>
     <div class="q"><p>6) หากต้องการเพิ่ม LineChannel ในอนาคต โค้ดส่วนใดต้องแก้ไขบ้าง (OCP) <span class="pts">1 คะแนน</span></p>
-        <div class="line"></div></div>
+        <div class="line">ไม่ต้องแก้ไขโค้ดเดิมใน Notifier เลย แค่สร้างคลาสใหม่ LineChannel ที่สืบทอด NotificationChannel (ตรงตามหลัก OCP)</div></div>
 
     <h2>ส่วนที่ 2: วิเคราะห์โค้ด (10 คะแนน)</h2>
 <pre class="code">
@@ -348,13 +348,13 @@ except ValueError as e:
     print("Expected error:", e)
 </pre>
     <div class="q"><p>1) โค้ดบรรทัดใดแสดงให้เห็นว่า Notifier ไม่ผูกติดกับ concrete channel จงอธิบาย <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">def __init__(self, channels: Iterable[NotificationChannel]): และ channel.send(recipient, message) เพราะรับและเรียกใช้ผ่าน Interface NotificationChannel โดยไม่สนว่าเป็นคลาสลูกตัวไหน</div><div class="line"></div></div>
     <div class="q"><p>2) เมื่อเรียก notify ใน Test case 1 ผลลัพธ์ที่แสดงบนหน้าจอคืออะไรบ้าง <span class="pts">3 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">[Email] ถึง: student@example.ac.th | ข้อความ: มีการบ้าน PHP กำหนดส่งวันศุกร์นี้</div><div class="line">[SMS] ถึง: student@example.ac.th | ข้อความ: มีการบ้าน PHP กำหนดส่งวันศุกร์นี้</div></div>
     <div class="q"><p>3) การเรียก notify ด้วยข้อความ <code>'   '</code> จะเกิดอะไรขึ้น เพราะเหตุใด <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">เกิด ValueError("Message cannot be empty.") เพราะ message.strip() ได้ข้อความว่าง แล้วโดนสั่ง raise</div><div class="line"></div></div>
     <div class="q"><p>4) หาก Notifier ใช้ <code>if isinstance(channel, EmailChannel):</code> เพื่อเลือกวิธีส่ง จะผิดหลักการใด และส่งผลเสียอย่างไร <span class="pts">3 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">ผิดหลัก: Open-Closed Principle (OCP) และ Dependency Inversion Principle (DIP) / ผลเสีย: ทำให้ Notifier ผูกติดกับคลาสลูก เมื่อเพิ่มช่องทางใหม่ต้องกลับมาแก้โค้ดเดิมตลอด</div><div class="line"></div></div>
 
     <h2>ส่วนที่ 3: เติมโค้ดในช่องว่าง (12 คะแนน)</h2>
 <pre class="code">
@@ -380,9 +380,9 @@ class Notifier:
     <table>
         <thead><tr><th>ช่องที่</th><th>คำตอบ</th><th>ช่องที่</th><th>คำตอบ</th></tr></thead>
         <tbody>
-            <tr><td>(1)</td><td class="fill"></td><td>(4)</td><td class="fill"></td></tr>
-            <tr><td>(2)</td><td class="fill"></td><td>(5)</td><td class="fill"></td></tr>
-            <tr><td>(3)</td><td class="fill"></td><td>(6)</td><td class="fill"></td></tr>
+            <tr><td>(1)</td><td class="fill">ABC</td><td>(4)</td><td class="fill">list</td></tr>
+            <tr><td>(2)</td><td class="fill">abstractmethod</td><td>(5)</td><td class="fill">strip</td></tr>
+            <tr><td>(3)</td><td class="fill">Iterable</td><td>(6)</td><td class="fill">send</td></tr>
         </tbody>
     </table>
 
@@ -390,35 +390,35 @@ class Notifier:
     <table>
         <thead><tr><th style="width:42%;">Test Case</th><th>ผลลัพธ์ที่คาดหวัง</th><th>ผลลัพธ์จริง</th><th style="width:10%;">ผ่าน?</th></tr></thead>
         <tbody>
-            <tr><td>Notifier([EmailChannel()]) แล้ว notify ข้อความปกติ</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-            <tr><td>Notifier([EmailChannel(), SmsChannel()]) แล้ว notify ข้อความปกติ</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-            <tr><td>notify ด้วยข้อความ '   '</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-            <tr><td>notify ด้วยข้อความ ''</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-            <tr><td>เพิ่ม LineChannel(NotificationChannel) แล้วใส่ใน Notifier</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
-            <tr><td>Notifier([]) แล้ว notify ข้อความปกติ</td><td class="fill"></td><td class="fill"></td><td class="fill"></td></tr>
+            <tr><td>Notifier([EmailChannel()]) แล้ว notify ข้อความปกติ</td><td class="fill">[Email] ถึง: ...</td><td class="fill">[Email] ถึง: ...</td><td class="fill">ผ่าน</td></tr>
+            <tr><td>Notifier([EmailChannel(), SmsChannel()]) แล้ว notify ข้อความปกติ</td><td class="fill">ส่งทั้ง Email และ SMS</td><td class="fill">ส่งทั้ง Email และ SMS</td><td class="fill">ผ่าน</td></tr>
+            <tr><td>notify ด้วยข้อความ '   '</td><td class="fill">เกิด ValueError</td><td class="fill">เกิด ValueError</td><td class="fill">ผ่าน</td></tr>
+            <tr><td>notify ด้วยข้อความ ''</td><td class="fill">เกิด ValueError</td><td class="fill">เกิด ValueError</td><td class="fill">ผ่าน</td></tr>
+            <tr><td>เพิ่ม LineChannel(NotificationChannel) แล้วใส่ใน Notifier</td><td class="fill">[Line] ถึง: ...</td><td class="fill">[Line] ถึง: ...</td><td class="fill">ผ่าน</td></tr>
+            <tr><td>Notifier([]) แล้ว notify ข้อความปกติ</td><td class="fill">ไม่แสดงผลใดๆ (ทำงานสำเร็จ)</td><td class="fill">ไม่แสดงผลใดๆ (ทำงานสำเร็จ)</td><td class="fill">ผ่าน</td></tr>
         </tbody>
     </table>
 
     <h2>ส่วนที่ 5: สะท้อนคิดเชิงออกแบบ OOAD (6 คะแนน)</h2>
     <div class="q"><p>1) ระบบนี้สอดคล้องกับ Open/Closed Principle อย่างไร จงยกตัวอย่างการเพิ่มช่องทางใหม่ <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">สอดคล้อง OCP: สามารถเพิ่มช่องทางส่งใหม่ได้โดยไม่ต้องแก้ไขโค้ดคลาส Notifier เดิม / ตัวอย่าง: สร้าง LineChannel(NotificationChannel) แล้วส่งเข้า Notifier ได้ทันที</div><div class="line"></div></div>
     <div class="q"><p>2) “จุดที่เปลี่ยนแปลง” ในข้อนี้คืออะไร และการออกแบบนี้ปกป้อง Notifier ด้วย Protected Variations อย่างไร <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">จุดที่เปลี่ยนแปลง: ชนิดและจำนวนช่องทางแจ้งเตือน / Protected Variations: ปกป้อง Notifier ด้วยการซ่อนรายละเอียดการส่งไว้หลัง Interface NotificationChannel</div><div class="line"></div></div>
     <div class="q"><p>3) การใช้ list ร่วมกับ for loop และเรียก send() ผ่าน ABC ดีกว่าการตรวจชนิดของแต่ละ channel อย่างไร จงอธิบายด้วยแนวคิด Polymorphism <span class="pts">2 คะแนน</span></p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">ดีกว่าเพราะใช้ Polymorphism ให้วัตถุแต่ละช่องทางจัดการวิธี send() ของตัวเอง ไม่ต้องใช้ isinstance เช็คทีละตัว ลด Coupling และเพิ่มขยายช่องทางใหม่ได้ง่าย</div><div class="line"></div></div>
 
     <!-- Facilitator: Future -->
     <h2><span class="tag3f">Future</span> นำสิ่งค้นพบไปสู่อนาคต</h2>
     <div class="q"><p>1) ในโปรเจกต์ Python ถัดไปของคุณ ส่วนใดคือ “ช่องทางแจ้งเตือนคนใหม่” (สิ่งที่งอกเพิ่มเรื่อย ๆ) และคุณจะออกแบบให้แกนกลางไม่ต้องแก้ไขอย่างไร</p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">คลาสช่องทางใหม่ (เช่น Discord) โดยให้สืบทอดจาก NotificationChannel เพื่อให้แกนกลาง (Notifier) เรียกใช้ผ่าน Polymorphism ได้ทันทีโดยไม่ต้องแก้โค้ดเดิม</div><div class="line"></div></div>
     <div class="q"><p>2) เขียน commitments สั้น ๆ 2 ข้อ เกี่ยวกับนิสัย “บอกให้วัตถุทำหน้าที่ของมัน แทนการถามว่ามันคืออะไร” ที่คุณจะนำไปใช้จริง</p>
-        <div class="line"></div><div class="line"></div></div>
+        <div class="line">1. จะเลิกใช้ isinstance หรือ if-elif ตรวจเช็คชนิดวัตถุ แล้วเปลี่ยนไปสั่งให้วัตถุทำงานผ่านเมธอดโดยตรง</div><div class="line">2. จะออกแบบระบบให้พึ่งพา Interface (Abstraction) แทนการพึ่งพา Concrete Class</div></div>
 
     <!-- Coach: Reflect -->
     <div class="coach">
         <strong>🪞 มุมสะท้อนคิดของโค้ช:</strong>
         <div class="q"><p>ชมความพยายามของตัวเอง 1 เรื่อง แล้วบันทึก “คำถามที่ยังค้างอยู่ในหัวคุณ” เกี่ยวกับ polymorphism หรือการออกแบบระบบแจ้งเตือน</p>
-            <div class="line"></div><div class="line"></div></div>
+            <div class="line">เข้าใจแนวคิด Polymorphism และสามารถนำมาปรับใช้ลดความซับซ้อนของโค้ดได้</div><div class="line"></div></div>
     </div>
 
     <h2>เกณฑ์การให้คะแนน</h2>
